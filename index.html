@@ -120,13 +120,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <circle cx="80" cy="137" r="4" style="fill:var(--cr2)" filter="url(#wGlow)"/>
     <path d="M84 74 C96 66 112 72 114 88 C104 85 94 88 88 93Z" fill="#2a3040" style="stroke:var(--trim)" stroke-width="1.5"/>
     <path d="M94 84 C108 92 118 100 130 106 L124 118 C110 112 98 104 88 96Z" fill="url(#wCloak)"/>
-    <path d="M134 34 L139 35 L115 214 L110 213Z" fill="#2a1c12"/>
-    <path d="M128 92 l6 1 M126 104 l6 1" style="stroke:var(--trim)" stroke-width="2"/>
+    <g id="staff"></g>
     <circle cx="127" cy="113" r="7" fill="#15110d" style="stroke:var(--trim)" stroke-width="1.5"/>
-    <path d="M138 38 C126 32 122 16 130 4 C131 16 136 23 142 25 C148 23 153 16 154 4 C162 16 158 32 146 38Z" fill="#232836" style="stroke:var(--trim)" stroke-width="1.5"/>
-    <circle class="halo" cx="142" cy="20" r="26" fill="url(#wHalo)"/>
-    <path d="M142 2 L151 20 L142 36 L133 20Z" fill="url(#wCrys)" filter="url(#wGlow)"/>
-    <path d="M142 2 L142 36 M133 20 H151" stroke="rgba(255,255,255,.5)" stroke-width=".8"/>
     <path d="M56 42 C50 30 38 22 24 24 C38 30 44 42 48 56Z" fill="url(#wCloak)"/>
     <path d="M50 80 C44 52 56 20 84 16 C102 14 114 32 110 54 C108 66 106 74 100 82 C84 88 64 88 50 80Z" fill="url(#wCloak)" stroke="rgba(0,0,0,.6)" stroke-width="2"/>
     <path d="M84 18 C102 18 112 34 108 54" stroke="rgba(190,210,255,.45)" stroke-width="2" fill="none"/>
@@ -174,7 +169,7 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
     <div class="sk" id="hskill"></div>
     <div class="stages" id="stages"></div>
     <div class="row2"><button class="btn sub" id="toCol">コレクション（ずかん・九九・しょうごう・ローブ）</button></div>
-    <p class="note">ほのお（＋）は くさ に、みず（−）は ほのお に、かみなり（かんじ の よみ）は こおり に よく きく。かけざん（×）で かいふく（HP が まんたん なら バリア に なる）。はやく こたえるほど つよい まほう に なり、まほうの いし も たくさん もらえるよ。はやく せいかい できる ように なると、けいさん の レベル が すこしずつ あがるよ。</p>
+    <p class="note">ほのお（＋）は くさ・こおり に、みず（−）は ほのお・いわ に、かみなり（かんじ の よみ）は みず に よく きく。かけざん（×）で かいふく（HP が まんたん なら バリア に なる）。はやく こたえるほど つよい まほう に なり、まほうの いし も たくさん もらえるよ。はやく せいかい できる ように なると、けいさん の レベル が すこしずつ あがるよ。</p>
   </div>
 </section>
 
@@ -283,11 +278,14 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
 .robe button{min-height:40px;border-radius:8px;background:#1a2131;border:1px solid var(--line);font-size:13px}
 .robe button.buy{background:var(--gold);color:#1a1206;border:0}
 .robe button:disabled{opacity:.45}
+.robe small{display:block;color:var(--mute);font-weight:500;font-size:11px;min-height:1.2em}
+.robe.lk{opacity:.6}
+.robe .sp{width:100%;height:64px}
 </style>
 <section id="col" class="wrap hide">
   <div class="box">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>コレクション</h2><span class="gems" id="cgem"></span></div>
-    <div class="ctabs" id="ctabs"><button data-t="dex" aria-pressed="true">ずかん</button><button data-t="kuku" aria-pressed="false">九九</button><button data-t="kan" aria-pressed="false">かんじ</button><button data-t="ach" aria-pressed="false">しょうごう</button><button data-t="robe" aria-pressed="false">ローブ</button></div>
+    <div class="ctabs" id="ctabs"><button data-t="dex" aria-pressed="true">ずかん</button><button data-t="kuku" aria-pressed="false">九九</button><button data-t="kan" aria-pressed="false">かんじ</button><button data-t="ach" aria-pressed="false">しょうごう</button><button data-t="robe" aria-pressed="false">そうび</button></div>
     <div id="cbody"></div>
     <div class="row2"><button class="btn sub" id="cback">ホーム に もどる</button></div>
   </div>
@@ -306,20 +304,23 @@ const MODE={
 };
 const EL={grass:{t:'くさ',tc:'#3f8f2a',weak:'add',resist:'sub',c1:'#4a6a3a',c2:'#0d1a0a',c3:'#7fa64f',eye:'#e4ff4a',rim:'#a8d0ff',claw:'#cfc6a8',aura:'#7fff4a'},
   fire:{t:'ほのお',tc:'#d9400f',weak:'sub',resist:'add',c1:'#5a2a1a',c2:'#140604',c3:'#ff7a00',eye:'#ffcc33',rim:'#ff9a50',claw:'#d8c8b0',aura:'#ff7a00'},
-  ice:{t:'こおり',tc:'#1d8fc0',weak:'kan',resist:'sub',c1:'#41769a',c2:'#0a1828',c3:'#bff3ff',eye:'#7ff3ff',rim:'#e0f8ff',claw:'#eefaff',aura:'#7ff3ff'}};
+  ice:{t:'こおり',tc:'#1d8fc0',weak:'add',resist:'sub',c1:'#41769a',c2:'#0a1828',c3:'#bff3ff',eye:'#7ff3ff',rim:'#e0f8ff',claw:'#eefaff',aura:'#7ff3ff'},
+  water:{t:'みず',tc:'#1f6fd6',weak:'kan',resist:'add',c1:'#2a5f8f',c2:'#06142a',c3:'#7fd8ff',eye:'#9ff8ff',rim:'#cfefff',claw:'#e0f4ff',aura:'#3aa0ff'},
+  rock:{t:'いわ',tc:'#8a6a3a',weak:'sub',resist:'kan',c1:'#6e6256',c2:'#1a1410',c3:'#ffb347',eye:'#ffb347',rim:'#e0d0b8',claw:'#cfc6b0',aura:'#ffb347'}};
 const SHINY={c1:'#d9b24a',c2:'#3a2606',c3:'#fff2a8',eye:'#ffffff',rim:'#fff6cc',claw:'#fff6d0',aura:'#ffe27a'};
 const TIER=[null,{hp:140,atk:8,spd:12,w:.76},{hp:200,atk:12,spd:11,w:.9},{hp:300,atk:17,spd:9.5,w:1.04}];
 const MON=[
-  {id:'g1',el:'grass',tier:1,name:'イバラッコ'},{id:'f1',el:'fire',tier:1,name:'ヒダネドン'},{id:'i1',el:'ice',tier:1,name:'コオリッパ'},
-  {id:'g2',el:'grass',tier:2,name:'イバラビースト'},{id:'f2',el:'fire',tier:2,name:'ヘルフレイム'},{id:'i2',el:'ice',tier:2,name:'フロストガル'},
-  {id:'g3',el:'grass',tier:3,name:'しんりんおう ドルイガ'},{id:'f3',el:'fire',tier:3,name:'えんてい ボルカノス'},{id:'i3',el:'ice',tier:3,name:'ひょうてい グラシオン'}];
+  {id:'g1',el:'grass',tier:1,name:'イバラッコ'},{id:'f1',el:'fire',tier:1,name:'ヒダネドン'},{id:'i1',el:'ice',tier:1,name:'コオリッパ'},{id:'w1',el:'water',tier:1,name:'シズクン'},{id:'r1',el:'rock',tier:1,name:'コイシン'},
+  {id:'g2',el:'grass',tier:2,name:'イバラビースト'},{id:'f2',el:'fire',tier:2,name:'ヘルフレイム'},{id:'i2',el:'ice',tier:2,name:'フロストガル'},{id:'w2',el:'water',tier:2,name:'アビスガル'},{id:'r2',el:'rock',tier:2,name:'ゴーレムン'},
+  {id:'g3',el:'grass',tier:3,name:'しんりんおう ドルイガ'},{id:'f3',el:'fire',tier:3,name:'えんてい ボルカノス'},{id:'i3',el:'ice',tier:3,name:'ひょうてい グラシオン'},{id:'w3',el:'water',tier:3,name:'かいおう リヴァイア'},{id:'r3',el:'rock',tier:3,name:'がんてい ギガロック'}];
 const MB=Object.fromEntries(MON.map(m=>[m.id,m]));
 const ST=[
-  {n:'まよいの もり',d:'1けた の けいさん',e:['g1','f1','i1'],cap:[2,2,1,1],g:2.2},
-  {n:'ほのおの たに',d:'2けた と 1けた',e:['i1','g2','f2'],cap:[4,4,2,2],g:1.7},
-  {n:'こおりの みずうみ',d:'2けた どうし も でてくる',e:['f2','g2','i2'],cap:[6,6,3,3],g:1.35},
-  {n:'やみの しろ',d:'ボス が まちうける',e:['i2','g3','f3'],cap:[6,6,4,3],g:1.15},
-  {n:'まおうの ざ',d:'ボス 3れんせん',e:['f3','g3','i3'],cap:[6,6,4,3],g:1},
+  {n:'まよいの もり',d:'1けた の けいさん',e:['g1','w1','f1'],cap:[2,2,1,1],g:2.2},
+  {n:'ほのおの たに',d:'2けた と 1けた',e:['r1','i1','f2'],cap:[4,4,2,2],g:1.7},
+  {n:'しずかな みずうみ',d:'みず の てき が でる',e:['w1','g2','w2'],cap:[5,5,3,2],g:1.5},
+  {n:'いわやまの とりで',d:'2けた どうし も でてくる',e:['i2','r2','f3'],cap:[6,6,3,3],g:1.3},
+  {n:'こおりの しんでん',d:'ボス が まちうける',e:['w2','g3','i3'],cap:[6,6,4,3],g:1.15},
+  {n:'まおうの ざ',d:'ボス 3れんせん',e:['r3','w3','f3'],cap:[6,6,4,3],g:1},
   {n:'むげんの とう',d:'どこまで のぼれる？',tower:1,cap:[6,6,4,3]}];
 const OPS=['add','sub','mul','kan'],MAXL={add:6,sub:6,mul:4,kan:3};
 const TL=[0,7,7,6,6,5,5];   /* 1問の「まりょく満タン」時間（けいさんレベル別, びょう） */
@@ -347,7 +348,45 @@ const ROBES=[
   {id:'forest',n:'しんりんの ローブ',p:80,r1:'#2f5a34',r2:'#12281a',r3:'#040c06',lin:'#5a3a12',trim:'#d6c27a',cr1:'#f4ffd8',cr2:'#a3f35a',cr3:'#3f8f1a',eye:'#c8ff7a'},
   {id:'frost',n:'ひょうけつの ローブ',p:120,r1:'#cfe3f2',r2:'#6f93b3',r3:'#1d3348',lin:'#1e5a8a',trim:'#e8f6ff',cr1:'#ffffff',cr2:'#a8ecff',cr3:'#3aa0d8',eye:'#bff6ff'},
   {id:'shadow',n:'しっこくの ローブ',p:200,r1:'#2c2c32',r2:'#0e0e12',r3:'#000000',lin:'#7a0a0a',trim:'#e0b84a',cr1:'#fff0f0',cr2:'#ff4a5a',cr3:'#8a0a1a',eye:'#ff5a6a'},
+  {id:'dragonk',n:'りゅうきしの ローブ',p:0,lock:'レベル 12',c:P=>P.lv>=12,r1:'#5a0e0e',r2:'#1e0505',r3:'#000000',lin:'#d9b45a',trim:'#ffd56a',eye:'#ff7a3a'},
+  {id:'spirit',n:'せいれいの ローブ',p:0,lock:'きんいろ モンスター 3しゅるい',c:P=>Object.keys(P.shiny).length>=3,r1:'#f4fbff',r2:'#9ad8f0',r3:'#2a5a7a',lin:'#7fffd8',trim:'#ffffff',eye:'#7fffd8'},
   {id:'gold',n:'おうごんの ローブ',p:350,r1:'#f2d27a',r2:'#a8781e',r3:'#3a2606',lin:'#f4f4f4',trim:'#fff6d0',cr1:'#ffffff',cr2:'#fff2a0',cr3:'#e0a800',eye:'#fff6c0'}];
+const STAFFS=[
+  {id:'wood',n:'みならいの つえ',atk:0,d:'さいしょ から',c:()=>true,cr:['#f4ffd8','#a3f35a','#3f8f1a'],sh:'#4a3220'},
+  {id:'star',n:'ほしくずの つえ',atk:2,d:'レベル 3',c:P=>P.lv>=3,cr:['#ffffff','#9fd8ff','#3a6fd8'],sh:'#1c1f2a'},
+  {id:'moon',n:'つきかげの つえ',atk:3,d:'ステージ を 3かい クリア',c:P=>P.st.wins>=3,cr:['#ffffff','#d8e4ff','#7a8fd8'],sh:'#2a2f3e'},
+  {id:'dragon',n:'りゅうおうの つえ',atk:5,d:'レベル 8',c:P=>P.lv>=8,cr:['#fff0e0','#ff5a3a','#8a0a0a'],sh:'#3a1410'},
+  {id:'frost',n:'ひょうがの つえ',atk:6,d:'ずかん 10しゅるい',c:P=>Object.keys(P.dex).length>=10,cr:['#ffffff','#a8ecff','#3aa0d8'],sh:'#8aa8bc'},
+  {id:'thunder',n:'らいていの つえ',atk:8,d:'レベル 14',c:P=>P.lv>=14,cr:['#ffffff','#ffe14a','#c29a00'],sh:'#202430'},
+  {id:'legend',n:'でんせつの せいじょう',atk:12,d:'むげんの とう 20かい か レベル 22',c:P=>P.tower>=20||P.lv>=22,cr:['#ffffff','#fff2a0','#ffb000'],sh:'#e8d8a8'}];
+const AURAS=[
+  {id:'none',n:'なし',d:'',c:()=>true,col:[]},
+  {id:'firefly',n:'ほたるの ひかり',d:'レベル 5',c:P=>P.lv>=5,col:['#c8ff7a','#fff6c0']},
+  {id:'flame',n:'ほのおの オーラ',d:'ステージ を 8かい クリア',c:P=>P.st.wins>=8,col:['#ffb02e','#ff5a1f','#ffd23f']},
+  {id:'spark',n:'いなずまの オーラ',d:'3びょう いない で 150かい せいかい',c:P=>P.st.fast>=150,col:['#ffe14a','#ffffff']},
+  {id:'royal',n:'おうごんの オーラ',d:'しょうごう を 8こ あつめる',c:P=>Object.keys(P.ach).length>=8,col:['#ffd23f','#fff6c0','#ffffff']}];
+function staffSVG(st,pre){
+  const g=pre+st.id,cr=st.cr,S=st.sh;
+  const defs=`<defs><linearGradient id="${g}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cr[0]}"/><stop offset=".45" stop-color="${cr[1]}"/><stop offset="1" stop-color="${cr[2]}"/></linearGradient><radialGradient id="${g}h"><stop offset="0" stop-color="${cr[1]}" stop-opacity=".9"/><stop offset=".45" stop-color="${cr[1]}" stop-opacity=".25"/><stop offset="1" stop-color="${cr[1]}" stop-opacity="0"/></radialGradient></defs>`;
+  const shaft=`<path d="M134 34 L139 35 L115 214 L110 213Z" fill="${S}"/>`;
+  const gem=(r)=>`<path d="M142 ${20-r} L${142+r*.55} 20 L142 ${20+r} L${142-r*.55} 20Z" fill="url(#${g}c)" filter="url(#wGlow)"/><path d="M142 ${20-r} L142 ${20+r} M${142-r*.55} 20 H${142+r*.55}" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>`;
+  const halo=(r)=>`<circle class="halo" cx="142" cy="20" r="${r}" fill="url(#${g}h)"/>`;
+  const gold='#d9b45a';
+  let head='';
+  if(st.id==='wood')head=`<path d="M138 38 C130 30 132 16 137 8 M146 38 C152 30 150 16 146 6" stroke="${S}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M134 22 l-6 -4 M150 24 l6 -5" stroke="#5a8a2a" stroke-width="3" stroke-linecap="round"/>`+halo(20)+gem(11);
+  else if(st.id==='star')head=`<path d="M128 74 h8 M124 110 h8 M120 146 h8" stroke="${gold}" stroke-width="3"/><path d="M142 -6 L146 14 L162 20 L146 26 L142 46 L138 26 L122 20 L138 14Z" fill="${gold}" opacity=".95"/><circle cx="142" cy="20" r="14" fill="none" stroke="${gold}" stroke-width="2.5"/>`+halo(28)+gem(13);
+  else if(st.id==='moon')head=`<path d="M126 4 A20 20 0 1 0 160 32 A15 15 0 1 1 126 4Z" fill="#dfe6f4" stroke="#7a8fd8" stroke-width="1.5"/><path d="M137 40 L147 40" stroke="#dfe6f4" stroke-width="4"/>`+halo(28)+gem(10);
+  else if(st.id==='dragon')head=`<path d="M134 42 C116 32 116 6 132 -4 C128 12 132 26 142 32 C152 26 156 12 152 -4 C168 6 168 32 150 42Z" fill="#2a0c08" stroke="${gold}" stroke-width="1.6"/><path d="M130 30 l-8 4 M154 30 l8 4 M132 14 l-7 -2 M152 14 l7 -2" stroke="${gold}" stroke-width="2" stroke-linecap="round"/>`+halo(32)+gem(16);
+  else if(st.id==='frost')head=`<path d="M142 -12 L147 10 L142 18 L137 10Z M124 2 L138 16 L134 22 L126 14Z M160 2 L146 16 L150 22 L158 14Z M130 34 L140 30 L138 40Z M154 34 L144 30 L146 40Z" fill="#e6fbff" stroke="#7fd8ff" stroke-width="1.2" opacity=".95"/>`+halo(30)+gem(13);
+  else if(st.id==='thunder')head=`<path d="M128 74 l6 8 l-6 8 l6 8 M124 120 l6 8 l-6 8 l6 8" stroke="#ffe14a" stroke-width="2.2" fill="none" filter="url(#wGlow)"/><path d="M134 42 L126 22 L134 24 L126 0 M150 42 L158 22 L150 24 L158 0" stroke="#ffe14a" stroke-width="3.5" fill="none" stroke-linejoin="round" filter="url(#wGlow)"/><circle cx="142" cy="20" r="11" fill="none" stroke="#ffe14a" stroke-width="2"/>`+halo(32)+gem(12);
+  else head=`<path d="M136 30 C118 26 104 10 104 -10 C116 0 126 6 138 12Z M148 30 C166 26 180 10 180 -10 C168 0 158 6 146 12Z" fill="#fff6dc" stroke="${gold}" stroke-width="1.6"/><path d="M110 -2 C118 6 126 10 136 14 M174 -2 C166 6 158 10 148 14 M116 12 C124 16 130 18 136 20 M168 12 C160 16 154 18 148 20" stroke="${gold}" stroke-width="1.4" fill="none"/><circle cx="142" cy="20" r="17" fill="none" stroke="${gold}" stroke-width="2.5"/><path d="M128 76 h8 M124 112 h8 M120 148 h8" stroke="${gold}" stroke-width="3"/>`+halo(38)+gem(15);
+  return defs+shaft+head;
+}
+const unlocked=(list,id)=>{const x=list.find(i=>i.id===id);return x&&x.c(P);};
+function eqNews(){const out=[];P.seen=P.seen||[];
+  for(const [list,kind] of [[STAFFS,'つえ'],[AURAS,'オーラ'],[ROBES,'ローブ']])for(const x of list){if(!x.c||x.p!==undefined&&!x.lock)continue;
+    const key=kind+':'+x.id;if(x.c(P)&&!P.seen.includes(key)){P.seen.push(key);if(x.id!=='wood'&&x.id!=='none')out.push(kind+'「'+x.n+'」を てにいれた！');}}
+  return out;}
 const ACH=[
   {id:'win1',n:'はじめての しょうり',d:'ステージ を 1つ クリア',f:P=>P.st.wins>=1},
   {id:'fast50',n:'スピードスター',d:'3びょう いない で 50かい せいかい',f:P=>P.st.fast>=50,pg:P=>[P.st.fast,50]},
@@ -356,7 +395,7 @@ const ACH=[
   {id:'kuku81',n:'九九 はかせ',d:'九九 81こ を ぜんぶ せいかい',f:P=>kc(1)>=81,pg:()=>[kc(1),81]},
   {id:'kukuG',n:'九九 マスター',d:'九九 81こ を ぜんぶ 3びょう いない',f:P=>kc(2)>=81,pg:()=>[kc(2),81]},
   {id:'kan60',n:'かんじ はかせ',d:'かんじ の よみ を 60こ あつめる',f:P=>Object.keys(P.kan).length>=60,pg:P=>[Object.keys(P.kan).length,60]},
-  {id:'dex9',n:'ずかん コンプリート',d:'モンスター 9しゅるい を ぜんぶ たおす',f:P=>Object.keys(P.dex).length>=9,pg:P=>[Object.keys(P.dex).length,9]},
+  {id:'dex9',n:'ずかん コンプリート',d:'モンスター '+MON.length+'しゅるい を ぜんぶ たおす',f:P=>Object.keys(P.dex).length>=MON.length,pg:P=>[Object.keys(P.dex).length,MON.length]},
   {id:'shiny1',n:'きんいろ ハンター',d:'ひかる モンスター を たおす',f:P=>Object.keys(P.shiny).length>=1},
   {id:'tower10',n:'とう の ぼうけんしゃ',d:'むげんの とう で 10かい に とうたつ',f:P=>P.tower>=10,pg:P=>[P.tower,10]},
   {id:'lv10',n:'だいまほうつかい',d:'レベル 10 に なる',f:P=>P.lv>=10,pg:P=>[P.lv,10]}];
@@ -366,7 +405,7 @@ const rr=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- save data ---------- */
-function fresh(){return {v:1,t:0,lv:1,exp:0,gems:0,open:0,stars:{},tower:0,dex:{},shiny:{},kuku:{},robes:['night'],robe:'night',ach:{},skill:{add:1,sub:1,mul:1,kan:1},kan:{},st:{fast:0,eff:0,wins:0,nodmg:0,correct:0}};}
+function fresh(){return {v:1,t:0,lv:1,exp:0,gems:0,open:0,stars:{},tower:0,dex:{},shiny:{},kuku:{},robes:['night'],robe:'night',eq:{staff:'wood',aura:'none'},seen:[],ach:{},skill:{add:1,sub:1,mul:1,kan:1},kan:{},st:{fast:0,eff:0,wins:0,nodmg:0,correct:0}};}
 function fix(o){const f=fresh();if(!o||typeof o!=='object')return f;for(const k in f)if(o[k]===undefined)o[k]=f[k];o.st=Object.assign(f.st,o.st);o.skill=Object.assign(f.skill,o.skill);return o;}
 let P=fresh();
 try{P=fix(JSON.parse(localStorage.getItem(KEY)));}catch(e){}
@@ -384,7 +423,13 @@ const kc=l=>Object.values(P.kuku).filter(v=>v>=l).length;
 const need=lv=>10+lv*5;
 const pmax=()=>Math.min(150,100+(P.lv-1)*5);
 
-function applyRobe(){const r=ROBES.find(x=>x.id===P.robe)||ROBES[0],pl=$('pl');for(const k of['r1','r2','r3','lin','trim','cr1','cr2','cr3','eye'])pl.style.setProperty('--'+k,r[k]);}
+function applyRobe(){P.eq=P.eq||{staff:'wood',aura:'none'};
+  const r=ROBES.find(x=>x.id===P.robe)||ROBES[0],pl=$('pl');for(const k of['r1','r2','r3','lin','trim','eye'])pl.style.setProperty('--'+k,r[k]);
+  const st=STAFFS.find(x=>x.id===P.eq.staff&&x.c(P))||STAFFS[0];$('staff').innerHTML=staffSVG(st,'p');
+  pl.style.setProperty('--cr1',st.cr[0]);pl.style.setProperty('--cr2',st.cr[1]);pl.style.setProperty('--cr3',st.cr[2]);
+  const au=AURAS.find(x=>x.id===P.eq.aura&&x.c(P));G.aura=au&&au.col.length?au:null;
+  pl.style.filter=G.aura?`drop-shadow(0 0 8px ${G.aura.col[0]})`:'';}
+const staffAtk=()=>(STAFFS.find(x=>x.id===(P.eq&&P.eq.staff)&&x.c(P))||STAFFS[0]).atk;
 
 /* ---------- monster art ---------- */
 function monSVG(m,shiny,pre){
@@ -399,6 +444,14 @@ function monSVG(m,shiny,pre){
     back=`<path d="M90 86 C92 ${62-t*6} 104 ${52-t*6} 102 ${32-t*8} C116 ${48-t*6} 118 64 112 80 C122 ${62-t*6} 136 ${56-t*6} 134 ${34-t*8} C150 ${54-t*6} 148 74 138 88 C152 76 166 ${74-t*6} 170 ${58-t*8} C180 78 174 96 162 106Z" fill="url(#${id}fl)" filter="url(#${id}gl)"/>`;
     over=`<path d="M90 112 l14 10 l-4 14 l12 8 M140 100 l-6 16 l14 8 l-4 16 M170 130 l10 12 l-8 14 M120 170 l12 -6 l6 12" stroke="${e.c3}" stroke-width="${2+t*.6}" fill="none" stroke-linejoin="round" filter="url(#${id}gl)"/>`;
     head=`<path d="M52 66 C40 50 42 32 54 20 C54 36 60 48 70 58Z M88 60 C92 42 104 30 118 26 C110 40 104 52 100 64Z" fill="${shiny?'#8a6418':'#1a0c08'}" stroke="${e.c3}" stroke-width="1.2"/>`;
+  }else if(m.el==='water'){
+    back=`<path d="M92 86 C104 ${46-t*8} 150 ${36-t*8} 198 ${90-t*4} C178 96 140 92 92 86Z" fill="url(#${id}wt)" opacity=".9" stroke="${e.rim}" stroke-opacity=".5" stroke-width="1.5"/><path d="M110 82 L116 ${52-t*6} M130 80 L140 ${44-t*7} M152 84 L164 ${52-t*6} M172 88 L184 ${70-t*4}" stroke="${e.rim}" stroke-opacity=".45" stroke-width="2"/>`;
+    over=`<path d="M92 124 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 M100 144 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0" stroke="${e.c3}" stroke-opacity=".35" stroke-width="2" fill="none"/>`+[[30,70,5],[22,52,3.5],[34,40,2.5]].slice(0,t+1).map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="none" stroke="${e.rim}" stroke-opacity=".7" stroke-width="1.5"/>`).join('');
+    head=`<path d="M58 64 C44 50 40 36 46 22 C56 34 64 48 70 60Z M92 60 C100 44 112 34 128 30 C120 44 110 54 100 64Z" fill="url(#${id}wt)" stroke="${e.rim}" stroke-opacity=".6" stroke-width="1.5"/><path d="M100 104 l9 -5 M102 112 l9 -4 M103 120 l8 -3" stroke="${e.c3}" stroke-opacity=".6" stroke-width="2"/>`;
+  }else if(m.el==='rock'){
+    back=spikes.map(s=>`<path d="M${s[0]} ${s[1]} L${s[0]+3} ${s[3]+4-t*3} L${s[2]+9} ${s[3]-4-t*3} L${s[4]+2} ${s[5]-6} L${s[4]} ${s[5]}Z" fill="${shiny?'#a8781e':'#4a4038'}" stroke="#120d0a" stroke-width="2"/><path d="M${s[0]+4} ${s[3]+6-t*3} L${s[2]+7} ${s[3]-2-t*3}" stroke="${e.rim}" stroke-opacity=".35" stroke-width="2"/>`).join('');
+    over=`<path d="M84 120 L110 108 L134 118 L122 142 L94 142Z M142 138 L170 128 L188 150 L172 172 L148 166Z M100 160 L124 154 L134 176 L110 186Z" fill="rgba(0,0,0,.22)" stroke="rgba(0,0,0,.4)" stroke-width="2"/><path d="M96 112 l10 14 l-6 12 M150 132 l8 14 l-10 10 M112 156 l8 12" stroke="${e.c3}" stroke-width="${1.6+t*.5}" fill="none" filter="url(#${id}gl)"/>`;
+    head=`<path d="M50 70 L38 44 L64 58Z M86 62 L96 34 L106 64Z" fill="${shiny?'#a8781e':'#5a4e44'}" stroke="#120d0a" stroke-width="2"/>`;
   }else{
     back=spikes.map(s=>`<path d="M${s[0]} ${s[1]} L${s[2]+2} ${s[3]-14-t*6} L${s[4]} ${s[5]}Z" fill="url(#${id}ic)" stroke="#e8ffff" stroke-width="1" opacity=".95"/>`).join('');
     over=`<path d="M100 120 l20 -6 l18 8 M150 150 l16 -8 l14 10 M110 180 l18 -4" stroke="rgba(220,248,255,.45)" stroke-width="2" fill="none"/>`;
@@ -409,6 +462,7 @@ function monSVG(m,shiny,pre){
   <linearGradient id="${id}b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.c1}"/><stop offset=".6" stop-color="${d}"/><stop offset="1" stop-color="#000"/></linearGradient>
   <linearGradient id="${id}fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2a00"/><stop offset=".5" stop-color="#ff8a00"/><stop offset="1" stop-color="#fff2a0"/></linearGradient>
   <linearGradient id="${id}ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="${shiny?'#fff2a8':'#8fe8ff'}"/><stop offset="1" stop-color="${shiny?'#b8862a':'#2a7fb0'}"/></linearGradient>
+  <linearGradient id="${id}wt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shiny?'#fff6cc':'#cff6ff'}"/><stop offset=".5" stop-color="${shiny?'#e0b84a':'#3aa0ff'}"/><stop offset="1" stop-color="${shiny?'#5a3a08':'#0a2a5a'}"/></linearGradient>
   <linearGradient id="${id}cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#a8781e"/></linearGradient>
   <radialGradient id="${id}au"><stop offset="0" stop-color="${e.aura}" stop-opacity=".45"/><stop offset="1" stop-color="${e.aura}" stop-opacity="0"/></radialGradient>
   <filter id="${id}gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -485,6 +539,8 @@ function loop(now){
   cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
   fxs=fxs.filter(f=>drawFx(f,dt));parts=parts.filter(p=>drawP(p,dt));
   cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  if(G.aura&&Math.random()<.3*dt){const r=$('pl').getBoundingClientRect(),a=arena.getBoundingClientRect();
+    if(r.width)Pt({x:r.left-a.left+r.width*rr(.15,.8),y:r.top-a.top+r.height*rr(.35,.95),vx:rr(-.3,.3),vy:rr(-1.4,-.5),drag:.99,life:rr(40,70),size:rr(1.5,3.5),color:pick(G.aura.col),shape:G.aura.id==='royal'?'star':'dot'});}
   if(G.screen==='play'&&R){
     if(!busy){R.gauge+=dt*16.67/1000/R.en.spd;if(R.gauge>=1){R.gauge=0;enemyAttack();}
       const p=power((now-qStart)/1000,q&&q.L);$('pw').style.width=(p/FULL*100)+'%';$('pwn').textContent=p;}
@@ -551,7 +607,7 @@ function mkEnemy(id,scale,g){const m=MB[id],T=TIER[m.tier],shiny=Math.random()<.
 function towerEnemy(f){const tier=f<=3?1:f<=7?2:3,m=pick(MON.filter(x=>x.tier===tier));const e=mkEnemy(m.id,1+.05*(f-1),Math.max(.6,1-.025*f));return e;}
 
 function showEnemy(anim){
-  const e=R?R.en:{m:MB[(ST[Math.min(P.open,4)].e||['g1'])[0]],shiny:false},mon=$('mon'),el=EL[e.m.el];
+  const e=R?R.en:{m:MB[(ST[Math.min(P.open,ST.length-2)].e||['g1'])[0]],shiny:false},mon=$('mon'),el=EL[e.m.el];
   mon.innerHTML=monSVG(e.m,e.shiny,'a');mon.style.width=`min(${42*TIER[e.m.tier].w}vw,${210*TIER[e.m.tier].w}px,${31*TIER[e.m.tier].w}dvh)`;
   mon.setAttribute('aria-label',e.m.name);mon.classList.remove('dead','hit','enter','angry','lunge');
   if(anim){void mon.getBoundingClientRect();mon.classList.add('enter');}
@@ -561,7 +617,13 @@ function showEnemy(anim){
 function updHP(){$('ebar').style.width=(R.hp/R.en.hp*100)+'%';const pm=pmax();$('pbar').style.width=(R.php/pm*100)+'%';$('ptxt').textContent='HP '+R.php+'/'+pm+(R.shield?' ◈'+R.shield:'');$('plv').textContent='Lv'+P.lv;$('pbar').style.background=R.php<=pm*.3?'#ff9f1c':'var(--php)';}
 function updGauge(){$('gauge').style.width=(R.gauge*100)+'%';const hot=R.gauge>.8&&!busy;$('gauge').classList.toggle('hot',hot);$('mon').classList.toggle('angry',hot);}
 function updTop(){$('combo').textContent='れんぞく '+R.combo;$('rgem').textContent=R.gems;$('stg').textContent=R.tower?'むげんの とう '+R.floor+'かい':ST[R.sid].n+'  てき '+(R.ei+1)+'/3';}
-function drawTabs(){$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===R.mode)));const c=MODE[R.mode].c;$('qbox').style.setProperty('--c',c);$('pad').style.setProperty('--c',c);$('chs').style.setProperty('--c',c);}
+const GEMC={add:['#fff4d0','#ff7a2c','#b8300a'],sub:['#ffffff','#5bb8ff','#0a4fa8'],kan:['#ffffff','#ffe14a','#c29a00'],mul:['#f4ffd8','#4ade80','#127a3a']};
+function gemColor(cr,fx){const st=$('staff');if(!st)return;
+  const ls=st.querySelectorAll('linearGradient stop');ls.forEach((x,i)=>x.setAttribute('stop-color',cr[i]||cr[1]));
+  st.querySelectorAll('radialGradient stop').forEach(x=>x.setAttribute('stop-color',cr[1]));
+  const pl=$('pl');pl.style.setProperty('--cr1',cr[0]);pl.style.setProperty('--cr2',cr[1]);pl.style.setProperty('--cr3',cr[2]);
+  if(fx){const p=pt(pl,.89,.09);ring(p.x,p.y,cr[1],40,22,4);burst(p.x,p.y,14,[cr[0],cr[1]],{sp:[1,4],life:[12,24],size:[1.5,3]});}}
+function drawTabs(){if(G.gem!==R.mode){gemColor(GEMC[R.mode],G.gem!==undefined);G.gem=R.mode;}$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===R.mode)));const c=MODE[R.mode].c;$('qbox').style.setProperty('--c',c);$('pad').style.setProperty('--c',c);$('chs').style.setProperty('--c',c);}
 function setMode(m){if(G.screen!=='play'||busy||m===R.mode)return;R.mode=m;if(m!=='mul')R.prev=m;nextQ();}
 function modeMsg(){return R.mode==='mul'?'かいふく まほう！ こたえ を 入れよう':R.mode==='kan'?'かみなり の まほう！ よみ を えらぼう':MODE[R.mode].n+' の まほう！ こたえ を 入れよう';}
 function nextQ(){q=makeQ(R.mode);input='';busy=false;drawTabs();$('ans').classList.remove('ng');
@@ -601,7 +663,7 @@ function ok(){
 function castAttack(p,sec,full){
   const e=R.en,el=R.mode,c=MODE[el].c,ed=EL[e.m.el];
   const mult=el===ed.weak?2:el===ed.resist?.5:1;if(mult===2){R.eff++;P.st.eff++;}
-  const bonus=(R.combo>=3?5:0)+Math.floor((P.lv-1)/2),dmg=Math.max(1,Math.round(p*mult))+bonus;
+  const bonus=(R.combo>=3?5:0)+Math.floor((P.lv-1)/2)+staffAtk(),dmg=Math.max(1,Math.round(p*mult))+bonus;
   const s=pt($('pl'),.89,.09),t=pt($('mon'),.42,.55),feet=pt($('pl'),.5,.96);
   $('pl').style.setProperty('--c',c);cls($('pl'),'cast');
   fxs.push({k:'mc',x:feet.x,y:feet.y,r:Math.min(72,W*.15),flat:.3,life:60,age:0,color:c});
@@ -685,7 +747,7 @@ function startRun(sid){
   R={sid,tower:!!s.tower,ei:0,floor:1,php:pmax(),combo:0,n:0,tsum:0,best:null,eff:0,gems:0,hurt:0,kills:0,news:[],newKuku:0,newKan:0,lvup:0,mode:'add',prev:'add',gauge:0,shield:0,t0:performance.now()};
   R.list=s.tower?null:s.e.map(id=>mkEnemy(id,1,s.g));R.en=s.tower?towerEnemy(1):R.list[0];R.hp=R.en.hp;
   hideBanner();['pl','mon'].forEach(i=>$(i).classList.remove('dead','hurt','hit','cast','lunge','angry'));
-  arena.classList.remove('idle');showEnemy(true);updTop();show('play');if(R.en.shiny)banner2();nextQ();
+  arena.classList.remove('idle');G.gem=undefined;showEnemy(true);updTop();show('play');if(R.en.shiny)banner2();nextQ();
 }
 function finish(win){
   busy=true;hideBanner();
@@ -694,12 +756,13 @@ function finish(win){
   else if(win){const avg=R.tsum/Math.max(1,R.n),hpr=R.php/pmax();stars=hpr>=.6&&avg<=6?3:hpr>=.3||avg<=10?2:1;
     P.st.wins++;if(R.hurt===0)P.st.nodmg++;
     const prev=P.stars[R.sid]||0;if(stars>prev)P.stars[R.sid]=stars;
-    R.gems+=10*stars;if(R.sid>=P.open&&R.sid<5){P.open=R.sid+1;R.news.push('「'+ST[R.sid+1].n+'」が ひらいた！');}}
+    R.gems+=10*stars;if(R.sid>=P.open&&R.sid<ST.length-1){P.open=R.sid+1;R.news.push('「'+ST[R.sid+1].n+'」が ひらいた！');}}
   if(R.newKuku)R.news.push('九九ボード が '+R.newKuku+'こ ひかった！');
   if(R.newKan)R.news.push('かんじ ずかん に '+R.newKan+'こ ふえた！');
   if(R.lvup)R.news.push('レベル '+P.lv+' に なった！（HP と こうげき が アップ）');
   P.gems+=R.gems;
   for(const a of ACH)if(!P.ach[a.id]&&a.f(P)){P.ach[a.id]=1;P.gems+=30;R.news.push('しょうごう「'+a.n+'」を ゲット！ いし +30');}
+  R.news.push(...eqNews());
   save();
   $('rstars').textContent=R.tower?'':win?'★'.repeat(stars)+'☆'.repeat(3-stars):'';
   $('rtitle').textContent=R.tower?R.floor+'かい まで のぼった！':win?ST[R.sid].n+' クリア！':'まけちゃった…';
@@ -708,8 +771,8 @@ function finish(win){
   $('rnews').innerHTML='';R.news.forEach(t=>{const d=document.createElement('div');d.textContent=t;$('rnews').append(d);});
   const nx=$('rnext');
   if(R.tower||!win){nx.textContent='もういちど ちょうせん';nx.onclick=()=>startRun(R.sid);}
-  else if(R.sid<4){nx.textContent='つぎ の ステージ へ';const n=R.sid+1;nx.onclick=()=>startRun(n);}
-  else{nx.textContent='むげんの とう へ';nx.onclick=()=>startRun(5);}
+  else if(R.sid<ST.length-2){nx.textContent='つぎ の ステージ へ';const n=R.sid+1;nx.onclick=()=>startRun(n);}
+  else{nx.textContent='むげんの とう へ';nx.onclick=()=>startRun(ST.length-1);}
   if(!win&&!R.tower)$('rstars').textContent='';
   show('result');
 }
@@ -717,7 +780,7 @@ function finish(win){
 /* ---------- screens ---------- */
 function show(sc){G.screen=sc;['home','play','result','col'].forEach(k=>$(k).classList.toggle('hide',k!==sc));if(sc!=='play')arena.classList.add('idle');window.scrollTo(0,0);}
 function home(){
-  R=null;$('pl').classList.remove('dead','hurt','cast');showEnemy(false);
+  R=null;G.gem=undefined;applyRobe();$('pl').classList.remove('dead','hurt','cast');showEnemy(false);
   $('hlv').textContent='Lv'+P.lv;$('hskill').innerHTML=OPS.map(o=>`<span style="color:${MODE[o].c}">${MODE[o].s} ${OPN[o]} Lv${Math.max(1,Math.floor(P.skill[o]))}</span>`).join('');$('hnext').textContent=need(P.lv)-P.exp;$('xbar').style.width=(P.exp/need(P.lv)*100)+'%';
   $('hgem').innerHTML=GEM+' '+P.gems;
   $('stages').innerHTML=ST.map((s,i)=>{const open=i<=P.open,st=P.stars[i]||0;
@@ -729,7 +792,7 @@ function col(){
   $('ctabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===G.ctab)));
   const B=$('cbody');
   if(G.ctab==='dex'){
-    B.innerHTML=`<p class="note" style="margin:0 0 8px">たおした モンスター: ${Object.keys(P.dex).length}/9 ・ きんいろ: ${Object.keys(P.shiny).length}/9</p><div class="dex">`+MON.map(m=>{const got=P.dex[m.id],sh=P.shiny[m.id];
+    B.innerHTML=`<p class="note" style="margin:0 0 8px">たおした モンスター: ${Object.keys(P.dex).length}/${MON.length} ・ きんいろ: ${Object.keys(P.shiny).length}/${MON.length}</p><div class="dex">`+MON.map(m=>{const got=P.dex[m.id],sh=P.shiny[m.id];
       return `<div class="${got?'':'un'}">${sh?'<span class="sh">★</span>':''}<svg viewBox="0 0 240 240">${monSVG(m,!!sh,'c')}</svg>${got?m.name:'？？？'}<small>${got?EL[m.el].t+' ・ '+['','ざこ','つよい','ボス'][m.tier]:'みつけて たおそう'}</small></div>`;}).join('')+'</div>';
   }else if(G.ctab==='kuku'){
     let h='<span class="h">×</span>';for(let j=1;j<=9;j++)h+=`<span class="h">${j}</span>`;
@@ -741,8 +804,13 @@ function col(){
   }else if(G.ctab==='ach'){
     B.innerHTML='<div class="ach">'+ACH.map(a=>{const on=P.ach[a.id],pg=a.pg?a.pg(P):null;return `<div class="${on?'on':''}"><span class="md">${on?'✦':'◇'}</span><span>${a.n}<small>${a.d}</small></span><span class="p">${on?'ゲット！':pg?Math.min(pg[0],pg[1])+'/'+pg[1]:''}</span></div>`;}).join('')+'</div><p class="note">しょうごう を ゲット すると いし +30</p>';
   }else{
-    B.innerHTML='<div class="robes">'+ROBES.map(r=>{const has=P.robes.includes(r.id),on=P.robe===r.id;
-      return `<div class="robe${on?' on':''}"><div class="sw"><i style="background:${r.r1}"></i><i style="background:${r.lin}"></i><i style="background:${r.cr2}"></i></div>${r.n}<button data-r="${r.id}" class="${has?'':'buy'}" ${on||(!has&&P.gems<r.p)?'disabled':''}>${on?'きている':has?'きる':GEM+' '+r.p+' で かう'}</button></div>`;}).join('')+'</div><p class="note">まほうの いし は せいかい する たび に もらえるよ（はやい ほど たくさん）。</p>';
+    const eq=P.eq||{staff:'wood',aura:'none'};
+    B.innerHTML='<div class="kjh">つえ（こうげき が つよく なる）</div><div class="robes">'+STAFFS.map(st=>{const ok=st.c(P),on=eq.staff===st.id;
+      return `<div class="robe${on?' on':''}${ok?'':' lk'}"><svg class="sp" viewBox="100 -16 86 76">${ok?staffSVG(st,'c'):''}</svg>${ok?st.n:'？？？'}<small>${ok?'こうげき +'+st.atk:'じょうけん: '+st.d}</small><button data-s="${st.id}" ${on||!ok?'disabled':''}>${on?'そうびちゅう':ok?'そうび する':'ロック'}</button></div>`;}).join('')+'</div>'
+     +'<div class="kjh">ローブ</div><div class="robes">'+ROBES.map(r=>{const free=!!r.lock,ok=free?r.c(P):true,has=free?ok:P.robes.includes(r.id),on=P.robe===r.id;
+      return `<div class="robe${on?' on':''}${ok?'':' lk'}"><div class="sw"><i style="background:${r.r1}"></i><i style="background:${r.lin}"></i><i style="background:${r.trim}"></i></div>${ok||!free?r.n:'？？？'}<small>${free?(ok?'とくべつ な ローブ':'じょうけん: '+r.lock):''}</small><button data-r="${r.id}" class="${has?'':'buy'}" ${on||(!has&&(free||P.gems<r.p))?'disabled':''}>${on?'きている':has?'きる':free?'ロック':GEM+' '+r.p+' で かう'}</button></div>`;}).join('')+'</div>'
+     +'<div class="kjh">オーラ</div><div class="robes">'+AURAS.map(a=>{const ok=a.c(P),on=eq.aura===a.id;
+      return `<div class="robe${on?' on':''}${ok?'':' lk'}"><div class="sw">${a.col.map(c=>`<i style="background:${c};box-shadow:0 0 8px ${c}"></i>`).join('')||'<i style="background:#1a2131"></i>'}</div>${ok?a.n:'？？？'}<small>${ok?'':'じょうけん: '+a.d}</small><button data-a="${a.id}" ${on||!ok?'disabled':''}>${on?'そうびちゅう':ok?'そうび する':'ロック'}</button></div>`;}).join('')+'</div><p class="note">あそべば あそぶほど あたらしい そうび が てにはいるよ。いし で かえる ローブ も あるよ。</p>';
   }
   show('col');
 }
@@ -762,8 +830,10 @@ $('cback').addEventListener('click',home);
 $('rhome').addEventListener('click',home);
 $('quit').addEventListener('click',()=>{if(busy)return;save();home();});
 $('ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){G.ctab=b.dataset.t;col();}});
-$('cbody').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b||b.disabled)return;const r=ROBES.find(x=>x.id===b.dataset.r);
-  if(!P.robes.includes(r.id)){if(P.gems<r.p)return;P.gems-=r.p;P.robes.push(r.id);tone(1047,.15,'triangle');tone(1568,.2,'triangle',null,.1,.1);}
+$('cbody').addEventListener('click',e=>{
+  const sb=e.target.closest('button[data-s],button[data-a]');if(sb&&!sb.disabled){P.eq=P.eq||{staff:'wood',aura:'none'};if(sb.dataset.s)P.eq.staff=sb.dataset.s;else P.eq.aura=sb.dataset.a;tone(1047,.12,'triangle');applyRobe();save();col();return;}
+  const b=e.target.closest('button[data-r]');if(!b||b.disabled)return;const r=ROBES.find(x=>x.id===b.dataset.r);
+  if(r.lock){if(!r.c(P))return;}else if(!P.robes.includes(r.id)){if(P.gems<r.p)return;P.gems-=r.p;P.robes.push(r.id);tone(1047,.15,'triangle');tone(1568,.2,'triangle',null,.1,.1);}
   P.robe=r.id;applyRobe();save();col();});
 
 applyRobe();fit();home();requestAnimationFrame(loop);cloud();
