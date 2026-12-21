@@ -169,13 +169,15 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
     <div class="sk" id="hskill"></div>
     <div class="stages" id="stages"></div>
     <div class="row2"><button class="btn sub" id="toCol">コレクション（ずかん・九九・しょうごう・ローブ）</button></div>
-    <p class="note">ほのお（＋）は くさ・こおり に、みず（−）は ほのお・いわ に、かみなり（かんじ の よみ）は みず に よく きく。かけざん（×）で かいふく（HP が まんたん なら バリア に なる）。はやく こたえるほど つよい まほう に なり、まほうの いし も たくさん もらえるよ。はやく せいかい できる ように なると、けいさん の レベル が すこしずつ あがるよ。</p>
+    <p class="note">ほのお（＋）は くさ・こおり に、みず（−）は ほのお・いわ に、かみなり（かんじ の よみ）は みず・てつ（マシン）に よく きく。かけざん（×）で かいふく（HP が まんたん なら バリア に なる）。はやく こたえるほど つよい まほう に なり、まほうの いし も たくさん もらえるよ。はやく せいかい できる ように なると、けいさん の レベル が すこしずつ あがるよ。</p>
   </div>
 </section>
 
 <style>
 #play.wrap{padding:6px 12px 10px}
-.st{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin-bottom:5px}
+.st{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin-bottom:5px;height:30px;white-space:nowrap}
+.st>span{overflow:hidden;text-overflow:ellipsis}
+.st #stg{flex:1;min-width:0}
 .st .qb{color:var(--mute);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:0 8px;min-height:30px}
 .st b{color:#8ff6ff}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -184,24 +186,26 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
 .tabs button[aria-pressed=true]{color:#fff;border-color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#121827),#121827);box-shadow:0 0 16px color-mix(in srgb,var(--c) 60%,transparent)}
 .tabs button[aria-pressed=true] svg{color:#fff}
 .tabs .op{font-size:15px}
-.kq{font-family:"Klee One","Zen Kaku Gothic New",serif;font-weight:600;font-size:clamp(44px,8.5dvh,80px);line-height:1.1;color:#1a1206;padding-top:2px}
-.kq small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px;color:#5a4a2a;margin-top:0}
-.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.kq{display:flex;justify-content:center;align-items:center;gap:10px;height:var(--qh);white-space:nowrap;overflow:hidden}
+#kw{font-family:"Klee One","Zen Kaku Gothic New",serif;font-weight:600;font-size:min(calc(var(--qh)*.9),17vw);line-height:1;color:#1a1206}
+.kq small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:15px;color:#5a4a2a;line-height:1.3;text-align:left}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
 .chs button{min-height:clamp(50px,8dvh,66px);border-radius:12px;background:linear-gradient(180deg,#232b3e,#161c2b);border:1px solid #2c3650;color:#fff;font-size:clamp(22px,6.6vw,28px);font-weight:900;letter-spacing:.06em;box-shadow:0 4px 0 #070a12;padding:4px;word-break:keep-all}
 .chs button:active{transform:translateY(3px);box-shadow:0 1px 0 #070a12}
 .chs button.ng{background:#3a1018;border-color:#ff2d3a;color:#ff8a94;animation:ng .4s}
 .chs button.ok{background:var(--c);color:#1a1206;border-color:#fff}
 .q{background:#f6efdc;color:#1a1206;border:2px solid var(--c);border-radius:14px;padding:4px 10px 4px;margin-top:6px;text-align:center;box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
-.qtxt{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(34px,7dvh,58px);line-height:1.15;letter-spacing:.02em;display:flex;justify-content:center;align-items:center;gap:.25em;flex-wrap:wrap}
+.q{--qh:clamp(46px,8.5dvh,76px)}
+.qtxt{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:min(clamp(34px,7dvh,58px),11vw);line-height:1;letter-spacing:.02em;display:flex;justify-content:center;align-items:center;gap:.25em;flex-wrap:nowrap;white-space:nowrap;height:var(--qh);overflow:hidden}
 .ans{display:inline-block;min-width:2em;border-bottom:5px solid var(--c);color:#1a1206;background:#fff;border-radius:8px 8px 0 0;padding:0 .15em}
 #qop{color:color-mix(in srgb,var(--c) 75%,#000)}
 .ans.ng{animation:ng .4s;color:var(--hp);border-color:var(--hp)}
 @keyframes ng{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.pw{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:12px;color:#5a4a2a}
+.pw{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:12px;height:16px;white-space:nowrap;color:#5a4a2a}
 .pw .bar{flex:1;height:10px;margin:0;background:#ddd3bb;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 #pw{background:var(--c);transition:none}
 #pwn{color:#1a1206;min-width:2ch}
-#msg{min-height:1.4em;margin-top:1px;font-size:14px;line-height:1.4;color:#3a2a10}
+#msg{height:1.4em;margin-top:1px;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3a2a10}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
 .pad button{background:linear-gradient(180deg,#232b3e,#161c2b);border:1px solid #2c3650;color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(24px,4dvh,30px);height:clamp(40px,6.8dvh,62px);border-radius:12px;box-shadow:0 4px 0 #070a12}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #070a12}
@@ -213,7 +217,7 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
   <div class="st"><span id="stg">-</span><span><b class="gem-n" id="rgem">0</b> いし ・ <span id="combo">れんぞく 0</span></span><button class="qb" id="quit">にげる</button></div>
   <div class="tabs" id="tabs"></div>
   <div class="q" id="qbox">
-    <div class="kq hide" id="kq"><span id="kw"></span><small>の よみ は どれ？</small></div>
+    <div class="kq hide" id="kq"><span id="kw"></span><small>の<br>よみ は？</small></div>
     <div class="qtxt" id="qt"><span id="qa"></span><span id="qop"></span><span id="qb"></span><span>＝</span><span class="ans" id="ans">&nbsp;</span></div>
     <div class="pw"><span id="qlv">まりょく</span><div class="bar"><div id="pw"></div></div><span id="pwn">30</span></div>
     <div id="msg"></div>
@@ -306,21 +310,25 @@ const EL={grass:{t:'くさ',tc:'#3f8f2a',weak:'add',resist:'sub',c1:'#4a6a3a',c2
   fire:{t:'ほのお',tc:'#d9400f',weak:'sub',resist:'add',c1:'#5a2a1a',c2:'#140604',c3:'#ff7a00',eye:'#ffcc33',rim:'#ff9a50',claw:'#d8c8b0',aura:'#ff7a00'},
   ice:{t:'こおり',tc:'#1d8fc0',weak:'add',resist:'sub',c1:'#41769a',c2:'#0a1828',c3:'#bff3ff',eye:'#7ff3ff',rim:'#e0f8ff',claw:'#eefaff',aura:'#7ff3ff'},
   water:{t:'みず',tc:'#1f6fd6',weak:'kan',resist:'add',c1:'#2a5f8f',c2:'#06142a',c3:'#7fd8ff',eye:'#9ff8ff',rim:'#cfefff',claw:'#e0f4ff',aura:'#3aa0ff'},
+  metal:{t:'てつ',tc:'#6a7686',weak:'kan',resist:'sub',c1:'#9aa6b8',c2:'#1c2028',c3:'#ff3b30',eye:'#ff3b30',rim:'#e0e8f0',claw:'#c8ced8',aura:'#ff3b30'},
   rock:{t:'いわ',tc:'#8a6a3a',weak:'sub',resist:'kan',c1:'#6e6256',c2:'#1a1410',c3:'#ffb347',eye:'#ffb347',rim:'#e0d0b8',claw:'#cfc6b0',aura:'#ffb347'}};
 const SHINY={c1:'#d9b24a',c2:'#3a2606',c3:'#fff2a8',eye:'#ffffff',rim:'#fff6cc',claw:'#fff6d0',aura:'#ffe27a'};
 const TIER=[null,{hp:140,atk:8,spd:12,w:.76},{hp:200,atk:12,spd:11,w:.9},{hp:300,atk:17,spd:9.5,w:1.04}];
 const MON=[
-  {id:'g1',el:'grass',tier:1,name:'イバラッコ'},{id:'f1',el:'fire',tier:1,name:'ヒダネドン'},{id:'i1',el:'ice',tier:1,name:'コオリッパ'},{id:'w1',el:'water',tier:1,name:'シズクン'},{id:'r1',el:'rock',tier:1,name:'コイシン'},
-  {id:'g2',el:'grass',tier:2,name:'イバラビースト'},{id:'f2',el:'fire',tier:2,name:'ヘルフレイム'},{id:'i2',el:'ice',tier:2,name:'フロストガル'},{id:'w2',el:'water',tier:2,name:'アビスガル'},{id:'r2',el:'rock',tier:2,name:'ゴーレムン'},
-  {id:'g3',el:'grass',tier:3,name:'しんりんおう ドルイガ'},{id:'f3',el:'fire',tier:3,name:'えんてい ボルカノス'},{id:'i3',el:'ice',tier:3,name:'ひょうてい グラシオン'},{id:'w3',el:'water',tier:3,name:'かいおう リヴァイア'},{id:'r3',el:'rock',tier:3,name:'がんてい ギガロック'}];
+  {id:'g1',el:'grass',tier:1,sp:'slime',name:'みどり スライム'},{id:'f1',el:'fire',tier:1,sp:'slime',name:'マグマ スライム'},{id:'i1',el:'ice',tier:1,sp:'goblin',name:'ゆきの ゴブリン'},
+  {id:'w1',el:'water',tier:1,sp:'slime',name:'アクア スライム'},{id:'r1',el:'rock',tier:1,sp:'golem',name:'いわ ゴーレム'},{id:'m1',el:'metal',tier:1,sp:'machine',name:'ぼうそう ロボ'},
+  {id:'g2',el:'grass',tier:2,sp:'goblin',name:'もりの ゴブリン'},{id:'f2',el:'fire',tier:2,sp:'orc',name:'オーク せんし'},{id:'i2',el:'ice',tier:2,sp:'golem',name:'こおりの ゴーレム'},
+  {id:'w2',el:'water',tier:2,sp:'serpent',name:'うみへび シーサーペ'},{id:'r2',el:'rock',tier:2,sp:'orc',name:'いわやま オーク'},{id:'m2',el:'metal',tier:2,sp:'machine',name:'ぼうそう マシン'},
+  {id:'g3',el:'grass',tier:3,sp:'dragon',name:'しんりんりゅう ドルイガ'},{id:'f3',el:'fire',tier:3,sp:'dragon',name:'えんりゅう ボルカノス'},{id:'i3',el:'ice',tier:3,sp:'dragon',name:'ひょうりゅう グラシオン'},
+  {id:'w3',el:'water',tier:3,sp:'serpent',name:'かいおう リヴァイア'},{id:'r3',el:'rock',tier:3,sp:'orc',name:'オーク キング'},{id:'m3',el:'metal',tier:3,sp:'machine',name:'ギガ メカ キング'}];
 const MB=Object.fromEntries(MON.map(m=>[m.id,m]));
 const ST=[
-  {n:'まよいの もり',d:'1けた の けいさん',e:['g1','w1','f1'],cap:[2,2,1,1],g:2.2},
-  {n:'ほのおの たに',d:'2けた と 1けた',e:['r1','i1','f2'],cap:[4,4,2,2],g:1.7},
-  {n:'しずかな みずうみ',d:'みず の てき が でる',e:['w1','g2','w2'],cap:[5,5,3,2],g:1.5},
+  {n:'まよいの もり',d:'1けた の けいさん',e:['g1','i1','f1'],cap:[2,2,1,1],g:2.2},
+  {n:'ほのおの たに',d:'2けた と 1けた',e:['r1','g2','f2'],cap:[4,4,2,2],g:1.7},
+  {n:'しずかな みずうみ',d:'みず の てき が でる',e:['w1','m1','w2'],cap:[5,5,3,2],g:1.5},
   {n:'いわやまの とりで',d:'2けた どうし も でてくる',e:['i2','r2','f3'],cap:[6,6,3,3],g:1.3},
-  {n:'こおりの しんでん',d:'ボス が まちうける',e:['w2','g3','i3'],cap:[6,6,4,3],g:1.15},
-  {n:'まおうの ざ',d:'ボス 3れんせん',e:['r3','w3','f3'],cap:[6,6,4,3],g:1},
+  {n:'こおりの しんでん',d:'ボス が まちうける',e:['m2','g3','i3'],cap:[6,6,4,3],g:1.15},
+  {n:'まおうの ざ',d:'ボス 3れんせん',e:['r3','w3','m3'],cap:[6,6,4,3],g:1},
   {n:'むげんの とう',d:'どこまで のぼれる？',tower:1,cap:[6,6,4,3]}];
 const OPS=['add','sub','mul','kan'],MAXL={add:6,sub:6,mul:4,kan:3};
 const TL=[0,7,7,6,6,5,5];   /* 1問の「まりょく満タン」時間（けいさんレベル別, びょう） */
@@ -433,33 +441,123 @@ const staffAtk=()=>(STAFFS.find(x=>x.id===(P.eq&&P.eq.staff)&&x.c(P))||STAFFS[0]
 
 /* ---------- monster art ---------- */
 function monSVG(m,shiny,pre){
-  const e=Object.assign({},EL[m.el],shiny?SHINY:{}),t=m.tier,id=pre+m.id+(shiny?'s':''),d=e.c2;
-  const spikes=[[96,86,100,58,112,82],[126,78,134,48,144,80],[156,86,170,58,174,92],[184,104,202,84,196,116]].slice(0,t+1);
-  let back='',over='',head='';
-  if(m.el==='grass'){
-    back=spikes.map(s=>`<path d="M${s[0]} ${s[1]} L${s[2]} ${s[3]-t*4} L${s[4]} ${s[5]}Z" fill="${shiny?'#b8862a':'#2c4a1e'}" stroke="${d}" stroke-width="2"/>`).join('');
-    over=`<path d="M80 112 C100 130 120 108 140 128 S180 148 198 136" stroke="${shiny?'#fff2a8':'#3e6b25'}" stroke-width="${3+t}" fill="none" stroke-linecap="round"/>`+(t>1?`<path d="M100 170 C120 160 140 176 160 166" stroke="${shiny?'#fff2a8':'#3e6b25'}" stroke-width="3" fill="none"/>`:'');
-    head=`<path d="M54 66 C46 48 50 34 62 22 C60 36 64 48 70 58Z M88 60 C94 42 106 32 120 28 C112 40 104 52 100 64Z" fill="${shiny?'#8a6418':'#3a2a18'}" stroke="${d}" stroke-width="2"/>`;
-  }else if(m.el==='fire'){
-    back=`<path d="M90 86 C92 ${62-t*6} 104 ${52-t*6} 102 ${32-t*8} C116 ${48-t*6} 118 64 112 80 C122 ${62-t*6} 136 ${56-t*6} 134 ${34-t*8} C150 ${54-t*6} 148 74 138 88 C152 76 166 ${74-t*6} 170 ${58-t*8} C180 78 174 96 162 106Z" fill="url(#${id}fl)" filter="url(#${id}gl)"/>`;
-    over=`<path d="M90 112 l14 10 l-4 14 l12 8 M140 100 l-6 16 l14 8 l-4 16 M170 130 l10 12 l-8 14 M120 170 l12 -6 l6 12" stroke="${e.c3}" stroke-width="${2+t*.6}" fill="none" stroke-linejoin="round" filter="url(#${id}gl)"/>`;
-    head=`<path d="M52 66 C40 50 42 32 54 20 C54 36 60 48 70 58Z M88 60 C92 42 104 30 118 26 C110 40 104 52 100 64Z" fill="${shiny?'#8a6418':'#1a0c08'}" stroke="${e.c3}" stroke-width="1.2"/>`;
-  }else if(m.el==='water'){
-    back=`<path d="M92 86 C104 ${46-t*8} 150 ${36-t*8} 198 ${90-t*4} C178 96 140 92 92 86Z" fill="url(#${id}wt)" opacity=".9" stroke="${e.rim}" stroke-opacity=".5" stroke-width="1.5"/><path d="M110 82 L116 ${52-t*6} M130 80 L140 ${44-t*7} M152 84 L164 ${52-t*6} M172 88 L184 ${70-t*4}" stroke="${e.rim}" stroke-opacity=".45" stroke-width="2"/>`;
-    over=`<path d="M92 124 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 M100 144 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0 a9 6 0 0 0 18 0" stroke="${e.c3}" stroke-opacity=".35" stroke-width="2" fill="none"/>`+[[30,70,5],[22,52,3.5],[34,40,2.5]].slice(0,t+1).map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="none" stroke="${e.rim}" stroke-opacity=".7" stroke-width="1.5"/>`).join('');
-    head=`<path d="M58 64 C44 50 40 36 46 22 C56 34 64 48 70 60Z M92 60 C100 44 112 34 128 30 C120 44 110 54 100 64Z" fill="url(#${id}wt)" stroke="${e.rim}" stroke-opacity=".6" stroke-width="1.5"/><path d="M100 104 l9 -5 M102 112 l9 -4 M103 120 l8 -3" stroke="${e.c3}" stroke-opacity=".6" stroke-width="2"/>`;
-  }else if(m.el==='rock'){
-    back=spikes.map(s=>`<path d="M${s[0]} ${s[1]} L${s[0]+3} ${s[3]+4-t*3} L${s[2]+9} ${s[3]-4-t*3} L${s[4]+2} ${s[5]-6} L${s[4]} ${s[5]}Z" fill="${shiny?'#a8781e':'#4a4038'}" stroke="#120d0a" stroke-width="2"/><path d="M${s[0]+4} ${s[3]+6-t*3} L${s[2]+7} ${s[3]-2-t*3}" stroke="${e.rim}" stroke-opacity=".35" stroke-width="2"/>`).join('');
-    over=`<path d="M84 120 L110 108 L134 118 L122 142 L94 142Z M142 138 L170 128 L188 150 L172 172 L148 166Z M100 160 L124 154 L134 176 L110 186Z" fill="rgba(0,0,0,.22)" stroke="rgba(0,0,0,.4)" stroke-width="2"/><path d="M96 112 l10 14 l-6 12 M150 132 l8 14 l-10 10 M112 156 l8 12" stroke="${e.c3}" stroke-width="${1.6+t*.5}" fill="none" filter="url(#${id}gl)"/>`;
-    head=`<path d="M50 70 L38 44 L64 58Z M86 62 L96 34 L106 64Z" fill="${shiny?'#a8781e':'#5a4e44'}" stroke="#120d0a" stroke-width="2"/>`;
-  }else{
-    back=spikes.map(s=>`<path d="M${s[0]} ${s[1]} L${s[2]+2} ${s[3]-14-t*6} L${s[4]} ${s[5]}Z" fill="url(#${id}ic)" stroke="#e8ffff" stroke-width="1" opacity=".95"/>`).join('');
-    over=`<path d="M100 120 l20 -6 l18 8 M150 150 l16 -8 l14 10 M110 180 l18 -4" stroke="rgba(220,248,255,.45)" stroke-width="2" fill="none"/>`;
-    head=`<path d="M56 64 L50 36 L66 56Z M94 60 L106 30 L108 62Z" fill="url(#${id}ic)" stroke="#e8ffff" stroke-width="1"/>`;
+  const e=Object.assign({},EL[m.el],shiny?SHINY:{}),t=m.tier,id=pre+m.id+(shiny?'s':''),d=e.c2,B=`url(#${id}b)`,GL=`url(#${id}gl)`,K='#0b0806';
+  const eyeG=(x,y,w,h)=>`<path d="M${x} ${y} L${x+w} ${y-h*.4} L${x+w*.85} ${y+h*.6} L${x+w*.1} ${y+h*.6}Z" fill="${e.eye}" filter="${GL}"/>`;
+  const teeth=(x,y,n,gap,h)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*gap} ${y} l${gap*.45} ${h} l${gap*.45} ${-h}Z" fill="#f0e8d4"/>`).join('');
+  let body='',cx=120,cy=60;
+  if(m.sp==='slime'){
+    const top=m.el==='fire'?`<path d="M100 66 C100 44 112 40 110 22 C124 34 126 48 120 60 C128 48 140 46 140 30 C152 46 148 62 136 70Z" fill="url(#${id}fl)" filter="${GL}"/>`
+      :m.el==='water'?`<path d="M120 22 C112 36 106 44 106 52 a14 14 0 0 0 28 0 C134 44 128 36 120 22Z" fill="url(#${id}wt)" stroke="${e.rim}" stroke-opacity=".6"/><circle cx="160" cy="84" r="5" fill="none" stroke="${e.rim}" stroke-opacity=".7"/><circle cx="170" cy="66" r="3" fill="none" stroke="${e.rim}" stroke-opacity=".7"/>`
+      :`<path d="M120 64 V40" stroke="#3a6a20" stroke-width="5" stroke-linecap="round"/><path d="M120 42 C102 22 112 10 134 12 C134 30 126 40 120 42Z M120 46 C138 34 150 40 154 52 C140 58 128 54 120 46Z" fill="#7fd04a" stroke="#1f4a10" stroke-width="2"/>`;
+    body=`${top}<path d="M36 224 C26 200 38 150 70 120 C92 98 104 72 120 62 C136 72 150 98 172 120 C204 150 214 200 204 224 Z" fill="${B}" opacity=".95" stroke="${K}" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M44 224 c4 8 14 8 18 0 M178 224 c4 9 14 9 18 0" fill="${e.c1}"/>
+    <circle cx="138" cy="186" r="${12+t*3}" fill="${e.c3}" opacity=".55" filter="${GL}"/>
+    <ellipse cx="94" cy="112" rx="10" ry="22" transform="rotate(30 94 112)" fill="#fff" opacity=".28"/>
+    <ellipse cx="90" cy="152" rx="13" ry="17" fill="#fff"/><ellipse cx="130" cy="150" rx="13" ry="17" fill="#fff"/>
+    <circle cx="85" cy="157" r="7" fill="#120a14"/><circle cx="125" cy="155" r="7" fill="#120a14"/><circle cx="83" cy="154" r="2" fill="#fff"/><circle cx="123" cy="152" r="2" fill="#fff"/>
+    <path d="M74 134 L102 142 M144 132 L118 141" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M80 182 Q108 202 142 182 Q110 192 80 182Z" fill="#2a0a10"/>${teeth(90,184,4,10,7)}`;
+    cx=120;cy=56;
+  }else if(m.sp==='goblin'){
+    const hat=m.el==='ice'?`<path d="M78 84 C74 54 100 36 126 38 C152 40 166 60 160 86 C150 70 134 64 118 64 C100 64 86 72 78 84Z" fill="#eef6ff" stroke="#9ab8cc" stroke-width="2"/><circle cx="160" cy="44" r="9" fill="#fff"/>`
+      :`<path d="M82 80 C84 54 108 40 130 42 C150 44 162 58 160 78 C146 66 128 62 112 64 C98 66 88 72 82 80Z" fill="#3a6a20" stroke="#1f3a10" stroke-width="2"/><path d="M110 44 C104 28 116 18 130 20 C128 32 122 40 110 44Z" fill="#7fd04a"/>`;
+    body=`<path d="M104 178 L96 224 H114 L118 184Z M136 178 L142 224 H160 L148 180Z" fill="${d}" stroke="${K}" stroke-width="2"/>
+    <path d="M150 124 C170 140 174 160 168 178" stroke="${B}" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <path d="M96 120 C90 150 98 176 104 188 H152 C158 170 162 140 152 116 C140 104 108 104 96 120Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M98 164 H156 L150 192 H104Z" fill="#4a3220" stroke="${K}" stroke-width="2"/><path d="M110 168 l6 22 M128 168 l-2 22 M142 168 l4 22" stroke="#2a1a0c" stroke-width="2"/>
+    <path d="M40 126 L74 148 L70 154 L36 132Z" fill="#d8e0e8" stroke="#3a3a44" stroke-width="2"/><path d="M68 140 L80 156" stroke="#5a3a1a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M104 126 C88 134 80 144 76 152" stroke="${B}" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="76" cy="152" r="8" fill="${e.c1}" stroke="${K}" stroke-width="2"/>
+    <path d="M88 84 L34 62 L86 100Z M150 80 L204 56 L154 98Z" fill="${B}" stroke="${K}" stroke-width="2"/><path d="M84 88 L50 70 L84 96Z M152 84 L188 66 L154 94Z" fill="${e.c3}" opacity=".45"/>
+    <path d="M80 100 C76 72 98 54 124 56 C150 58 160 78 154 102 C150 120 132 128 114 126 C96 124 84 116 80 100Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    ${hat}${eyeG(94,90,14,8)}${eyeG(120,88,14,8)}
+    <path d="M110 96 q-14 10 0 16" fill="${e.c1}" stroke="${K}" stroke-width="2"/>
+    <path d="M96 114 Q118 124 140 112 Q118 118 96 114Z" fill="#2a0a10"/>${teeth(100,114,4,9,5)}`;
+    cx=120;cy=50;
+  }else if(m.sp==='orc'){
+    const weapon=t===3?`<path d="M60 172 L44 62" stroke="#3a2412" stroke-width="9" stroke-linecap="round"/><path d="M46 70 C20 56 10 96 32 108 C28 94 34 82 48 80Z M44 70 C64 60 80 92 60 104 C62 92 56 82 44 80Z" fill="#c8ced8" stroke="#3a3a44" stroke-width="2"/>`
+      :`<path d="M60 172 L44 70" stroke="#5a3a1a" stroke-width="9" stroke-linecap="round"/><path d="M30 64 C22 92 34 112 48 112 C62 104 60 72 46 56Z" fill="#6a4a2a" stroke="${K}" stroke-width="2"/><path d="M28 74 l-8 -2 M26 92 l-9 2 M58 70 l8 -4 M60 90 l9 0 M40 58 l-2 -9" stroke="#c8ced8" stroke-width="4" stroke-linecap="round"/>`;
+    body=`<path d="M90 174 L82 226 H112 L118 180Z M142 174 L152 226 H182 L168 174Z" fill="${d}" stroke="${K}" stroke-width="2"/>
+    <path d="M180 116 C200 140 202 166 192 186" stroke="${B}" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <path d="M72 112 C64 142 74 176 90 188 H172 C188 170 194 138 180 108 C160 86 96 86 72 112Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M90 116 L164 172 M170 116 L100 176" stroke="#3a2412" stroke-width="9"/><circle cx="132" cy="144" r="9" fill="#8a8f9a" stroke="${K}" stroke-width="2"/>
+    <path d="M84 176 H176 L172 196 H88Z" fill="#4a3220" stroke="${K}" stroke-width="2"/>
+    <path d="M152 98 L180 78 L174 100 L202 94 L188 118 L156 116Z" fill="#7a808c" stroke="${K}" stroke-width="2"/>
+    ${weapon}
+    <path d="M90 118 C68 132 60 150 60 166" stroke="${B}" stroke-width="26" fill="none" stroke-linecap="round"/><circle cx="60" cy="170" r="14" fill="${e.c1}" stroke="${K}" stroke-width="2"/>
+    <path d="M86 92 C80 64 96 46 120 46 C144 46 156 64 152 90 C148 108 134 118 118 118 C100 118 90 108 86 92Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M86 74 L70 62 L90 84Z M150 70 L166 58 L150 82Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M88 72 C100 64 136 62 150 70 L146 80 C132 74 104 76 92 82Z" fill="${d}"/>
+    ${eyeG(96,84,14,7)}${eyeG(124,82,14,7)}
+    <path d="M96 104 Q120 114 144 102 L142 108 Q120 120 98 110Z" fill="#2a0a10"/>
+    <path d="M100 106 L94 86 L108 104Z M136 104 L144 84 L146 104Z" fill="#f0e8d4" stroke="${K}" stroke-width="1.5"/>`;
+    cx=120;cy=44;
+  }else if(m.sp==='dragon'){
+    body=`<path d="M172 200 C212 204 238 180 232 146 C226 174 206 186 176 186Z" fill="${B}" stroke="${K}" stroke-width="2"/><path d="M196 196 l6 -12 l4 12 M214 186 l8 -12 l2 14 M226 168 l10 -8 l-2 12" fill="${e.claw}"/>
+    <path d="M140 112 C150 60 190 30 232 22 C216 40 214 56 224 66 C206 66 198 78 206 94 C188 90 178 100 180 116Z" fill="url(#${id}wg)" stroke="${K}" stroke-width="2"/><path d="M146 108 L228 26 M164 102 L220 66 M174 108 L204 94" stroke="${d}" stroke-width="3"/>
+    <path d="M150 190 C168 196 172 214 166 226 H140 C144 214 140 204 134 198Z" fill="${d}" stroke="${K}" stroke-width="2"/>
+    <path d="M96 196 C80 170 90 130 120 118 C150 106 186 120 196 154 C204 186 180 210 150 212 C126 214 106 208 96 196Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M100 150 C110 160 126 166 144 166 M98 168 C110 178 126 184 146 184 M104 186 C114 194 128 198 144 198" stroke="${e.c3}" stroke-opacity=".55" stroke-width="3" fill="none"/>
+    <path d="M106 184 C98 200 98 214 102 226 H124 C122 212 124 200 128 192Z" fill="${B}" stroke="${K}" stroke-width="2"/><path d="M98 226 l-8 6 h14Z M110 228 l-6 6 h14Z" fill="${e.claw}"/>
+    <path d="M122 128 C102 110 92 88 86 70 L108 60 C114 82 126 98 142 112Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M100 70 l10 -10 l2 14 M108 88 l12 -8 l0 14 M118 104 l12 -6 l-2 14" fill="${e.claw}"/>
+    <path d="M118 120 C108 82 128 58 156 46 C148 62 152 76 162 82 C148 86 144 98 150 110Z" fill="${B}" opacity=".9" stroke="${K}" stroke-width="2"/>
+    <path d="M44 74 C42 58 58 44 82 44 C104 44 116 56 112 72 C108 86 94 92 78 90 L52 90 C42 88 42 80 44 74Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M50 90 L84 92 L74 104 L48 98Z" fill="${d}" stroke="${K}" stroke-width="2"/>${teeth(52,88,4,7,6)}
+    <path d="M90 48 L112 20 L104 52Z M78 46 L84 18 L88 48Z" fill="${e.claw}" stroke="${K}" stroke-width="1.5"/>
+    ${eyeG(66,60,14,6)}<circle cx="48" cy="72" r="2.5" fill="${e.c3}" filter="${GL}"/>
+    <path d="M58 54 C70 50 82 52 92 56" stroke="${e.rim}" stroke-opacity=".5" stroke-width="2" fill="none"/>`;
+    cx=86;cy=40;
+  }else if(m.sp==='golem'){
+    const deco=m.el==='ice'?`<path d="M70 108 L62 74 L84 100Z M182 102 L196 70 L198 108Z M150 82 L160 52 L168 86Z" fill="url(#${id}ic)" stroke="#e8ffff" stroke-width="1.2"/>`
+      :`<path d="M84 96 C96 88 110 92 118 86 M150 86 C162 92 172 90 184 100" stroke="#4f7a2a" stroke-width="6" stroke-linecap="round"/>`;
+    body=`<path d="M88 180 H118 V226 H84Z M136 180 H166 L170 226 H136Z" fill="${d}" stroke="${K}" stroke-width="2"/>
+    <path d="M190 112 L214 128 L222 188 L198 198 L188 150Z" fill="${d}" stroke="${K}" stroke-width="2"/><path d="M194 186 L228 186 L230 214 L192 214Z" fill="${d}" stroke="${K}" stroke-width="2"/>
+    <path d="M68 108 L100 82 L160 80 L194 106 L188 170 L160 192 L94 192 L64 168Z" fill="${B}" stroke="${K}" stroke-width="3"/>
+    <path d="M100 82 L112 120 L68 108 M160 80 L150 122 L194 106 M112 120 L150 122 L160 192 M112 120 L94 192" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
+    <path d="M128 128 L140 146 L128 164 L116 146Z" fill="${e.c3}" filter="${GL}"/><path d="M92 140 l10 10 l-4 14 M164 140 l-8 12 l6 12" stroke="${e.c3}" stroke-width="2.5" fill="none" filter="${GL}"/>
+    ${deco}
+    <path d="M68 114 L38 130 L28 190 L54 202 L64 152Z" fill="${B}" stroke="${K}" stroke-width="2"/><path d="M20 186 L62 186 L64 216 L18 216Z" fill="${B}" stroke="${K}" stroke-width="2"/><path d="M28 196 h28 M28 206 h28" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+    <path d="M100 52 L150 52 L158 90 L94 90Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M106 68 H146 L142 76 H110Z" fill="${e.eye}" filter="${GL}"/>
+    <path d="M150 52 C162 62 176 64 188 60" stroke="${e.rim}" stroke-opacity=".4" stroke-width="2" fill="none"/>`;
+    cx=126;cy=50;
+  }else if(m.sp==='serpent'){
+    body=`<path d="M140 218 C140 182 184 182 184 218Z M192 218 C192 194 226 194 226 218Z" fill="${B}" stroke="${K}" stroke-width="2"/><path d="M152 196 l6 -14 l6 14 M200 202 l6 -12 l6 12" fill="url(#${id}wt)"/>
+    <path d="M104 220 C98 170 134 150 130 120 C128 96 102 88 96 66" stroke="${K}" stroke-width="40" fill="none" stroke-linecap="round"/>
+    <path d="M104 220 C98 170 134 150 130 120 C128 96 102 88 96 66" stroke="${B}" stroke-width="36" fill="none" stroke-linecap="round"/>
+    <path d="M90 214 C86 170 118 152 116 124 C114 104 94 94 88 76" stroke="${e.c3}" stroke-opacity=".55" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="7 5"/>
+    <path d="M140 196 l16 -8 l-6 16 M146 148 l18 -6 l-8 16 M140 104 l16 -2 l-10 14" fill="url(#${id}wt)" stroke="${K}" stroke-width="1.5"/>
+    <path d="M46 74 C48 52 72 40 96 44 C118 48 124 66 114 80 C106 92 88 96 72 92 L48 88Z" fill="${B}" stroke="${K}" stroke-width="2"/>
+    <path d="M94 44 L106 14 L112 46 L128 26 L124 58 L138 48 L126 72Z" fill="url(#${id}wt)" stroke="${K}" stroke-width="1.5"/>
+    <path d="M48 88 L80 94 L70 104 L46 98Z" fill="${d}" stroke="${K}" stroke-width="2"/>${teeth(50,88,4,7,6)}
+    <path d="M52 80 C36 84 26 96 20 110 M58 86 C46 96 40 108 40 120" stroke="${e.rim}" stroke-opacity=".6" stroke-width="2" fill="none"/>
+    ${eyeG(64,62,14,6)}
+    <path d="M0 216 C30 206 60 226 90 216 S150 206 180 216 S228 226 240 214 V240 H0Z" fill="url(#${id}wt)" opacity=".75"/>
+    <path d="M10 218 C30 212 46 222 66 218 M120 220 C140 214 160 224 176 218" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/>`;
+    cx=92;cy=34;
+  }else{ /* machine */
+    const arm=t>=2?`<path d="M74 150 L42 162" stroke="#3a3f4a" stroke-width="12" stroke-linecap="round"/><g transform="translate(32 164)"><path d="${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,r=i%2?14:20;return (i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1);}).join(' ')}Z" fill="#c8ced8" stroke="${K}" stroke-width="2"/><circle r="5" fill="#3a3f4a"/></g>`:'';
+    const cannon=t===3?`<path d="M150 96 L200 70 L208 86 L160 108Z" fill="#3a3f4a" stroke="${K}" stroke-width="2"/><circle cx="206" cy="78" r="6" fill="${e.c3}" filter="${GL}"/>`:'';
+    const eye=t===1?`<circle cx="98" cy="132" r="16" fill="#0a0a0f" stroke="#555" stroke-width="3"/><circle cx="96" cy="132" r="8" fill="${e.eye}" filter="${GL}"/>`
+      :`<path d="M68 120 H132 V146 H68Z" fill="#0a0a0f" stroke="#555" stroke-width="3"/><path d="M74 128 H126 V138 H74Z" fill="${e.eye}" filter="${GL}"/>`;
+    body=`<path d="M92 184 L80 206 L92 226 H112 L104 206 L112 188Z M146 184 L134 206 L146 226 H166 L158 206 L166 188Z" fill="#3a3f4a" stroke="${K}" stroke-width="2"/><circle cx="96" cy="206" r="6" fill="#6a707c"/><circle cx="150" cy="206" r="6" fill="#6a707c"/>
+    <path d="M172 92 V70 H184 V92Z M188 96 V80 H198 V98Z" fill="#3a3f4a" stroke="${K}" stroke-width="2"/><circle cx="178" cy="62" r="7" fill="#6a707c" opacity=".5"/><circle cx="186" cy="50" r="9" fill="#6a707c" opacity=".35"/>
+    ${cannon}
+    <path d="M72 100 H176 L190 116 V176 L176 190 H72 L58 176 V116Z" fill="${B}" stroke="${K}" stroke-width="3"/>
+    <path d="M72 178 H176 V190 H72Z" fill="#f5c400"/><path d="M78 178 l10 12 M96 178 l10 12 M114 178 l10 12 M132 178 l10 12 M150 178 l10 12 M168 178 l8 10" stroke="#111" stroke-width="5"/>
+    ${[[66,108],[182,108],[66,170],[182,170]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#d8dee8"/>`).join('')}
+    <g transform="translate(156 146)"><circle r="18" fill="none" stroke="#6a707c" stroke-width="6" stroke-dasharray="6 4"/><circle r="8" fill="#6a707c"/></g>
+    ${eye}
+    <path d="M130 100 V78" stroke="#6a707c" stroke-width="3"/><circle cx="130" cy="74" r="5" fill="${e.c3}" filter="${GL}"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
+    <path d="M120 150 l8 -8 l-2 10 l8 -6" stroke="${e.c3}" stroke-width="2" fill="none" filter="${GL}"/>
+    ${arm}
+    <path d="M76 104 H172" stroke="${e.rim}" stroke-opacity=".5" stroke-width="2"/>`;
+    cx=124;cy=92;
   }
-  const crown=t===3?`<path d="M46 70 L42 42 L56 58 L62 30 L72 56 L82 28 L88 58 L100 40 L100 70Z" fill="url(#${id}cr)" stroke="#3a2606" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="56" r="4" fill="${e.aura}" filter="url(#${id}gl)"/>`:'';
+  const crown=t===3?`<g transform="translate(${cx-58} ${cy-58})"><path d="M46 70 L42 42 L56 58 L62 30 L72 56 L82 28 L88 58 L100 40 L100 70Z" fill="url(#${id}cr)" stroke="#3a2606" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="58" r="4" fill="${e.aura}" filter="${GL}"/></g>`:'';
   return `<defs>
-  <linearGradient id="${id}b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.c1}"/><stop offset=".6" stop-color="${d}"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <linearGradient id="${id}b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.c1}"/><stop offset=".65" stop-color="${d}"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <linearGradient id="${id}wg" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.c3}" stop-opacity=".9"/><stop offset=".5" stop-color="${e.c1}"/><stop offset="1" stop-color="${d}"/></linearGradient>
   <linearGradient id="${id}fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2a00"/><stop offset=".5" stop-color="#ff8a00"/><stop offset="1" stop-color="#fff2a0"/></linearGradient>
   <linearGradient id="${id}ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="${shiny?'#fff2a8':'#8fe8ff'}"/><stop offset="1" stop-color="${shiny?'#b8862a':'#2a7fb0'}"/></linearGradient>
   <linearGradient id="${id}wt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shiny?'#fff6cc':'#cff6ff'}"/><stop offset=".5" stop-color="${shiny?'#e0b84a':'#3aa0ff'}"/><stop offset="1" stop-color="${shiny?'#5a3a08':'#0a2a5a'}"/></linearGradient>
@@ -468,22 +566,7 @@ function monSVG(m,shiny,pre){
   <filter id="${id}gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   ${t===3||shiny?`<ellipse cx="125" cy="140" rx="118" ry="105" fill="url(#${id}au)"/>`:''}
   <ellipse cx="125" cy="230" rx="96" ry="9" fill="rgba(0,0,0,.6)"/>
-  ${back}
-  <path d="M190 200 C220 196 236 170 230 146 C226 172 210 184 186 186Z" fill="url(#${id}b)"/>
-  <path d="M160 170 C180 176 192 200 186 226 H150 C156 206 150 190 140 182Z" fill="${d}"/>
-  <path d="M70 200 C50 170 52 120 80 96 C104 76 140 74 170 88 C200 102 212 140 200 176 C192 200 170 214 140 216 C110 218 84 214 70 200Z" fill="url(#${id}b)" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M84 150 C96 156 108 158 120 156 M88 166 C100 172 112 174 124 172 M94 182 C104 186 114 188 126 186" stroke="${e.c3}" stroke-opacity=".3" stroke-width="2" fill="none"/>
-  ${over}
-  <path d="M122 80 C160 78 200 104 206 150" stroke="${e.rim}" stroke-opacity=".45" stroke-width="3" fill="none"/>
-  <path d="M78 160 C64 176 58 200 60 222 H92 C92 204 98 186 104 174Z" fill="url(#${id}b)"/>
-  <path d="M58 222 l-9 6 h14Z M70 224 l-7 6 h14Z M82 224 l-5 6 h12Z" fill="${e.claw}"/>
-  <path d="M40 118 C28 98 34 70 60 60 C84 52 110 62 116 86 C120 104 112 124 96 134 C80 142 52 138 40 118Z" fill="url(#${id}b)" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
-  ${head}${crown}
-  <path d="M60 60 C84 52 110 62 116 86" stroke="${e.rim}" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
-  <path d="M44 88 C58 80 76 78 98 82 C88 88 70 90 50 96Z" fill="${d}"/>
-  <path d="M52 94 L68 91 L64 99 L54 99Z M78 90 L96 87 L92 96 L80 97Z" fill="${e.eye}" filter="url(#${id}gl)"/>
-  <path d="M42 116 C56 124 80 126 104 118 C98 130 80 136 60 134 C50 132 44 126 42 116Z" fill="#0d0204"/>
-  <path d="M50 118 l4 10 l3 -9Z M62 121 l3 11 l4 -10Z M76 122 l3 9 l3 -9Z M90 120 l3 8 l3 -8Z M58 133 l3 -7 l3 7Z M74 134 l3 -6 l3 6Z" fill="#ece4d0"/>`;
+  ${body}${crown}`;
 }
 
 /* ---------- canvas effects ---------- */
