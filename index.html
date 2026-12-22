@@ -171,7 +171,7 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
     <div class="sk" id="hskill"></div>
     <div class="stages" id="stages"></div>
     <div class="row2"><button class="btn sub" id="toCol">コレクション（ずかん・九九・しょうごう・ローブ）</button></div>
-    <p class="note">ほのお（＋）は くさ・こおり に、みず（−）は ほのお・いわ に、かみなり（かんじ の よみ）は みず・てつ（マシン）に よく きく。むずかしい ステージ では よみ を フリック にゅうりょく で うつよ。きんいろ の モンスター を たおすと レア アイテム が でるよ。かけざん（×）で かいふく ＆ まりょく チャージ（つぎ の こうげき が 1.5ばい。HP が まんたん なら バリア に なる）。おなじ まほう を つづけて つかうと つかれて よわく なるよ。「おすすめ」の まほう で こたえると いし が 2ばい！はやく こたえるほど つよい まほう に なり、まほうの いし も たくさん もらえるよ。はやく せいかい できる ように なると、けいさん の レベル が すこしずつ あがるよ。</p>
+    <p class="note">ほのお（＋）は くさ・こおり に、みず（−）は ほのお・いわ に、かみなり（かんじ の よみ）は みず・てつ（マシン）に よく きく。むずかしい ステージ では よみ を キーボード で うつよ（おなじ キー を おすたび に あ→い→う と かわる）。きんいろ の モンスター を たおすと レア アイテム が でるよ。かけざん（×）で かいふく ＆ まりょく チャージ（つぎ の こうげき が 1.5ばい。HP が まんたん なら バリア に なる）。おなじ まほう を つづけて つかうと つかれて よわく なるよ。「おすすめ」の まほう で こたえると いし が 2ばい！はやく こたえるほど つよい まほう に なり、まほうの いし も たくさん もらえるよ。はやく せいかい できる ように なると、けいさん の レベル が すこしずつ あがるよ。</p>
   </div>
 </section>
 
@@ -199,10 +199,11 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
 .kana{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:6px;margin-top:7px;touch-action:none}
 .kana button{position:relative;height:clamp(44px,7dvh,62px);border-radius:12px;background:linear-gradient(180deg,#232b3e,#161c2b);border:1px solid #2c3650;color:#fff;font-weight:900;padding:0;box-shadow:0 4px 0 #070a12;touch-action:none}
 .kana .fk b{font-size:clamp(22px,3.8dvh,30px);line-height:1}
-.kana .fk i{position:absolute;font-style:normal;font-size:10px;color:#8d97ad;line-height:1}
+.kana .fk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation}
+.kana .fk small{font-size:10px;color:#8d97ad;letter-spacing:.08em;line-height:1}
 .kana .fk .l{left:7px;top:50%;transform:translateY(-50%)}.kana .fk .r{right:7px;top:50%;transform:translateY(-50%)}
 .kana .fk .u{top:4px;left:50%;transform:translateX(-50%)}.kana .fk .d{bottom:4px;left:50%;transform:translateX(-50%)}
-.kana .fk.on{background:#3a4870}
+.kana .fk.on{background:#3a4870;border-color:var(--c);box-shadow:0 0 10px var(--c)}
 .kana .fn{font-size:14px;color:#f0e6c8;background:#1a2131}
 .kana .go{grid-row:span 2;height:auto;background:var(--c);color:#1a1206;border-color:transparent;font-size:16px}
 .kana .x{visibility:hidden}
@@ -972,24 +973,17 @@ function col(){
 
 /* ---------- wiring ---------- */
 $('tabs').innerHTML=Object.entries(MODE).map(([k,v])=>`<button data-m="${k}" style="--c:${v.c}"><svg viewBox="0 0 64 64" aria-hidden="true">${v.icon}</svg><span>${v.n}</span><span class="op">${v.s}</span></button>`).join('');
-{const fk=k=>{const f=[...FL[k]];return `<button class="fk" data-f="${k}"><b>${f[0]}</b><i class="l">${f[1].trim()}</i><i class="u">${f[2].trim()}</i><i class="r">${f[3].trim()}</i><i class="d">${f[4].trim()}</i></button>`;};
-  $('kana').innerHTML=fk('あ')+fk('か')+fk('さ')+'<button class="fn" data-v="del">けす</button>'+fk('た')+fk('な')+fk('は')+'<button class="fn" data-v="clr">ぜんぶ けす</button>'+fk('ま')+fk('や')+fk('ら')+'<button class="go" data-v="go">まほう！</button>'+'<button class="fn" data-v="cyc">゛゜小</button>'+fk('わ')+'<button class="x" tabindex="-1" aria-hidden="true"></button>';
-  const g=document.createElement('div');g.id='fg';g.className='hide';g.innerHTML='<span></span>'.repeat(9);document.body.append(g);
-  let cur=null;
-  const dir=(dx,dy)=>Math.hypot(dx,dy)<18?0:Math.abs(dx)>Math.abs(dy)?(dx<0?1:3):(dy<0?2:4);
-  const cell=[4,3,1,5,7];
-  const showG=()=>{const f=[...FL[cur.k]],sp=g.children;for(let i=0;i<9;i++){sp[i].textContent='';sp[i].classList.remove('hl');}
-    cell.forEach((c,i)=>{sp[c].textContent=(f[i]||'').trim();});sp[cell[cur.d]].classList.add('hl');};
-  $('kana').addEventListener('pointerdown',e=>{const b=e.target.closest('.fk');if(!b)return;e.preventDefault();
-    try{b.setPointerCapture(e.pointerId);}catch(_){}
-    const r=b.getBoundingClientRect();cur={b,k:b.dataset.f,x:e.clientX,y:e.clientY,d:0,id:e.pointerId};b.classList.add('on');
-    g.style.left=(r.left+r.width/2)+'px';g.style.top=(r.top+r.height/2-30)+'px';g.style.setProperty('--c',getComputedStyle($('kana')).getPropertyValue('--c'));
-    g.classList.remove('hide');showG();});
-  $('kana').addEventListener('pointermove',e=>{if(!cur||e.pointerId!==cur.id)return;const d=dir(e.clientX-cur.x,e.clientY-cur.y);if(d!==cur.d){cur.d=d;showG();}});
-  const end=e=>{if(!cur||e.pointerId!==cur.id)return;const ch=([...FL[cur.k]][cur.d]||'').trim();cur.b.classList.remove('on');g.classList.add('hide');
-    if(e.type==='pointerup'&&ch)kpress(ch);cur=null;};
-  $('kana').addEventListener('pointerup',end);$('kana').addEventListener('pointercancel',end);
-  $('kana').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)kpress(b.dataset.v);});}
+{const TG={'あ':'あいうえおぁぃぅぇぉ','か':'かきくけこ','さ':'さしすせそ','た':'たちつてとっ','な':'なにぬねの','は':'はひふへほ','ま':'まみむめも','や':'やゆよゃゅょ','ら':'らりるれろ','わ':'わをんー'};
+  const fk=k=>{const f=[...TG[k]];return `<button class="fk" data-f="${k}"><b>${f[0]}</b><small>${f.slice(1,5).join('')}</small></button>`;};
+  $('kana').innerHTML=fk('あ')+fk('か')+fk('さ')+'<button class="fn" data-v="del">けす</button>'+fk('た')+fk('な')+fk('は')+'<button class="fn" data-v="nx">→ つぎ</button>'+fk('ま')+fk('や')+fk('ら')+'<button class="go" data-v="go">まほう！</button>'+'<button class="fn" data-v="cyc">゛゜小</button>'+fk('わ')+'<button class="fn" data-v="clr">ぜんぶ けす</button>';
+  const tg={k:null,t:0,b:null,timer:0};
+  const tgEnd=()=>{if(tg.b)tg.b.classList.remove('on');tg.k=null;tg.b=null;clearTimeout(tg.timer);};
+  const ktog=(k,b)=>{if(busy||G.screen!=='play'||!q||!q.typed)return;const now=performance.now(),cy=[...TG[k]],c=[...kin];
+    if(tg.k===k&&now-tg.t<1200&&c.length&&cy.includes(c[c.length-1])){const l=c.pop();c.push(cy[(cy.indexOf(l)+1)%cy.length]);kin=c.join('');}
+    else{tgEnd();if(c.length>=8)return;kin+=cy[0];}
+    tg.k=k;tg.t=now;tg.b=b;b.classList.add('on');clearTimeout(tg.timer);tg.timer=setTimeout(tgEnd,1200);drawKin();tone(880,.03,'sine',null,.03);};
+  $('kana').addEventListener('pointerdown',e=>{const b=e.target.closest('.fk');if(!b)return;e.preventDefault();ktog(b.dataset.f,b);});
+  $('kana').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;tgEnd();if(b.dataset.v!=='nx')kpress(b.dataset.v);});}
 $('chs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)choose(b);});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
 $('pad').innerHTML=['7','8','9','4','5','6','1','2','3','del','0','go'].map(k=>`<button data-k="${k}" class="${k==='del'?'del':k==='go'?'go':''}">${k==='del'?'けす':k==='go'?'まほう！':k}</button>`).join('');
