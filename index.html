@@ -651,7 +651,7 @@ function loop(now){
   if(G.aura&&Math.random()<.3*dt){const r=$('pl').getBoundingClientRect(),a=arena.getBoundingClientRect();
     if(r.width)Pt({x:r.left-a.left+r.width*rr(.15,.8),y:r.top-a.top+r.height*rr(.35,.95),vx:rr(-.3,.3),vy:rr(-1.4,-.5),drag:.99,life:rr(40,70),size:rr(1.5,3.5),color:pick(G.aura.col),shape:G.aura.id==='royal'?'star':'dot'});}
   if(G.screen==='play'&&R){
-    if(!busy){R.gauge+=dt*16.67/1000/(R.en.spd*(charm('machine')?1.15:1));if(R.gauge>=1){R.gauge=0;enemyAttack();}
+    if(!busy){if(!R.eAtk){R.gauge+=dt*16.67/1000/(R.en.spd*(charm('machine')?1.15:1));if(R.gauge>=1){R.gauge=0;enemyAttack();}}
       const p=power((now-qStart)/1000,q&&q.T);$('pw').style.width=(p/FULL*100)+'%';$('pwn').textContent=p;}
     updGauge();
   }
@@ -832,7 +832,7 @@ function impact(t,el,mult,dmg,full){
   popAt({x:t.x,y:t.y-30},dmg,tag,MODE[el].c,mult===2||dmg>=30);
   if(mult===.5)$('msg').textContent='いまひとつ… ちがう まほう を ためしてみよう！';
   R.hp=Math.max(0,R.hp-dmg);updHP();
-  setTimeout(R.hp<=0?defeat:nextQ,R.hp<=0?700:900);
+  {const run=R;setTimeout(()=>{if(R!==run||R.php<=0||G.screen!=='play')return;(R.hp<=0?defeat:nextQ)();},R.hp<=0?700:900);}
 }
 function castHeal(h){
   const c=MODE.mul.c,feet=pt($('pl'),.5,.96),mid=pt($('pl'),.5,.5),r=$('pl').getBoundingClientRect();
@@ -844,17 +844,17 @@ function castHeal(h){
   R.charge=true;R.last='mul';R.sn=0;
   setTimeout(()=>{popAt({x:mid.x,y:mid.y-20},'+'+h,(add?(over?'かいふく＆バリア':'かいふく'):'バリア')+' ＋ チャージ！',c,false);updHP();
     const sp=pt($('pl'),.89,.09);ring(sp.x,sp.y,'#ffe14a',60,30,5);burst(sp.x,sp.y,24,['#ffffff','#ffe14a'],{sp:[1,5],life:[15,30],size:[1.5,3.5],shape:'star'});},250);
-  R.mode=R.prev;setTimeout(()=>{nextQ();$('msg').textContent='まりょく チャージ！ つぎ の こうげき は 1.5ばい！';},900);
+  R.mode=R.prev;{const run=R;setTimeout(()=>{if(R!==run||R.php<=0||G.screen!=='play')return;nextQ();$('msg').textContent='まりょく チャージ！ つぎ の こうげき は 1.5ばい！';},900);}
 }
 function enemyAttack(){
-  if(G.screen!=='play')return;busy=true;const e=R.en,raw=Math.max(1,e.atk-(charm('dragon')?3:0)),ab=Math.min(R.shield,raw),dmg=raw-ab;R.shield-=ab;
+  if(G.screen!=='play')return;const run=R;R.eAtk=true;const e=R.en,raw=Math.max(1,e.atk-(charm('dragon')?3:0)),ab=Math.min(R.shield,raw),dmg=raw-ab;R.shield-=ab;
   $('msg').textContent=e.m.name+' の こうげき！';cls($('mon'),'lunge');tone(200,.3,'sawtooth',80,.08);
-  setTimeout(()=>{const p=pt($('pl'),.5,.5);
+  setTimeout(()=>{if(R!==run||G.screen!=='play'||R.hp<=0){run.eAtk=false;return;}const p=pt($('pl'),.5,.5);
     fxs.push({k:'slash',x:p.x,y:p.y,life:28,age:0});burst(p.x,p.y,40,['#ffffff','#ff6b6b','#ff2d3a'],{sp:[2,9],life:[20,40],size:[2,6]});
     flash('#ff2d3a');shake(true);cls($('pl'),'hurt');noise(.35,500,'lowpass',.35);tone(120,.3,'square',60,.1);
     popAt({x:p.x,y:p.y-30},'-'+dmg,ab?'バリア で '+ab+' ふせいだ！':'いたい！','#ff2d3a',false);
     R.php=Math.max(0,R.php-dmg);R.hurt+=dmg;R.combo=0;updTop();updHP();
-    setTimeout(()=>{if(R.php<=0)lose();else{busy=false;$('msg').textContent=modeMsg();}},650);},280);
+    setTimeout(()=>{run.eAtk=false;if(R!==run)return;if(R.php<=0)lose();else if(!busy)$('msg').textContent=modeMsg();},650);},280);
 }
 function defeat(){
   const e=R.en;$('mon').classList.remove('angry');cls($('mon'),'dead');R.gauge=0;
