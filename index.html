@@ -173,6 +173,22 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
 .stg .sr{color:#ffc93c;font-size:18px;letter-spacing:.05em;flex:none}
 .stg:not(:disabled):active{transform:translateY(2px)}
 .stg:disabled{opacity:.4;cursor:default}
+.wh{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px}
+.wn{min-height:44px;border-radius:10px;background:#1a2131;border:1px solid var(--line);color:var(--gold);font-size:16px}
+.wn:disabled{opacity:.3}
+.wt{text-align:center;font-family:"Dela Gothic One",sans-serif;font-size:20px;color:#f5e3b0;line-height:1.2}
+.wt small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;color:var(--mute)}
+.wl{font-size:11px;color:var(--mute);font-weight:500;text-align:center;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tile{min-height:58px;border-radius:10px;background:#0b101c;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px}
+.tile b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:15px;color:var(--gold)}
+.tile span{font-size:10px;color:#ffc93c;letter-spacing:0}
+.tile:disabled{opacity:.35}
+.tile.boss{border-color:#a8781e;background:linear-gradient(180deg,#2a1a08,#0b101c)}
+.tile.boss b{color:#ff9a50}
+.tile.next{border-color:var(--gold);box-shadow:0 0 12px rgba(217,180,90,.5);animation:bob 1.4s ease-in-out infinite}
+.tile:not(:disabled):active{transform:translateY(2px)}
+.prog{font-size:12px;color:var(--mute);text-align:center}
 .stg.tower{border-color:#7a5a20;background:linear-gradient(90deg,#1a1408,#0b101c)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
 .btn{min-height:54px;border-radius:12px;font-size:18px;background:linear-gradient(180deg,#e0b85a,#a7812e);color:#1a1206;box-shadow:0 4px 0 #5a4214}
@@ -389,14 +405,18 @@ const MON=[
   {id:'g3',el:'grass',tier:3,sp:'dragon',name:'しんりんりゅう ドルイガ'},{id:'f3',el:'fire',tier:3,sp:'dragon',name:'えんりゅう ボルカノス'},{id:'i3',el:'ice',tier:3,sp:'dragon',name:'ひょうりゅう グラシオン'},
   {id:'w3',el:'water',tier:3,sp:'serpent',name:'かいおう リヴァイア'},{id:'r3',el:'rock',tier:3,sp:'orc',name:'オーク キング'},{id:'m3',el:'metal',tier:3,sp:'machine',name:'ギガ メカ キング'}];
 const MB=Object.fromEntries(MON.map(m=>[m.id,m]));
-const ST=[
-  {n:'まよいの もり',d:'1けた の けいさん',e:['g1','i1','f1'],cap:[2,2,1,1],g:2.2},
-  {n:'ほのおの たに',d:'2けた と 1けた',e:['r1','g2','f2'],cap:[4,4,2,2],g:1.7},
-  {n:'しずかな みずうみ',d:'みず の てき が でる',e:['w1','m1','w2'],cap:[5,5,3,2],g:1.5},
-  {n:'いわやまの とりで',d:'2けた どうし も でてくる',e:['i2','r2','f3'],cap:[6,6,3,3],g:1.3},
-  {n:'こおりの しんでん',d:'ボス が まちうける',e:['m2','g3','i3'],cap:[6,6,4,3],g:1.15},
-  {n:'まおうの ざ',d:'ボス 3れんせん',e:['r3','w3','m3'],cap:[6,6,4,3],g:1},
-  {n:'むげんの とう',d:'どこまで のぼれる？',tower:1,cap:[6,6,4,3]}];
+/* 100 ステージ：10 ワールド × 10。すこしずつ けいさん の レベル と てき が つよく なる */
+const WORLDS=[{n:'まよいの もり',el:'grass'},{n:'ほのおの たに',el:'fire'},{n:'しずかな みずうみ',el:'water'},{n:'いわやまの とりで',el:'rock'},{n:'てつの こうじょう',el:'metal'},
+  {n:'こおりの しんでん',el:'ice'},{n:'りゅうの すみか',el:'fire'},{n:'やみの しろ',el:'rock'},{n:'ほしふる とう',el:'water'},{n:'まおうの ざ',el:'metal'}];
+const ST=(()=>{const out=[],els=['grass','fire','ice','water','rock','metal'],TT=[[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,2],[1,1,2],[1,1,2],[1,2,2],[1,2,2],[2,2,3]];
+  let h=12345;const r=()=>{h=(h*1103515245+12345)>>>0;return h/4294967296;};
+  for(let i=0;i<100;i++){const w=Math.floor(i/10),j=i%10,W=WORLDS[w];
+    const cl=(v,m)=>Math.max(1,Math.min(m,v));
+    const cap=[cl(1+Math.floor(i/12),6),cl(1+Math.floor(Math.max(0,i-4)/12),6),cl(1+Math.floor(i/20),4),cl(1+Math.floor(i/30),3)];
+    const e=TT[j].map((t,k)=>{const tier=Math.min(3,t+(w>=5&&k>0?1:0)+(w>=8&&k===0?1:0));const el=(k===2||r()<.5)?W.el:els[Math.floor(r()*els.length)];return MON.find(m=>m.el===el&&m.tier===tier).id;});
+    out.push({n:W.n+' '+(w+1)+'-'+(j+1),w,j,boss:j===9,e,cap,g:Math.max(1,2.2-i*.013),hs:1+i*.008,typed:i>=50,d:j===9?'ボス ステージ！':''});}
+  out.push({n:'むげんの とう',d:'どこまで のぼれる？',tower:1,cap:[6,6,4,3]});return out;})();
+const TOWER=ST.length-1,TOWER_OPEN=30;
 const OPS=['add','sub','mul','kan'],MAXL={add:6,sub:6,mul:4,kan:3};
 const TL=[0,7,7,6,6,5,5];   /* 1問の「まりょく満タン」時間（けいさんレベル別, びょう） */
 const LNAME={add:['','1けた（10まで）','1けた（くりあがり）','2けた＋1けた','2けた＋1けた（くりあがり）','2けた＋2けた','2けた＋2けた（くりあがり）'],
@@ -491,8 +511,8 @@ const rr=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- save data ---------- */
-function fresh(){return {v:1,t:0,lv:1,exp:0,gems:0,open:0,stars:{},tower:0,dex:{},shiny:{},kuku:{},robes:['night'],robe:'night',eq:{staff:'wood',aura:'none',charm:'none'},drops:{},seen:[],pals:{},pal:null,daily:null,ach:{},skill:{add:1,sub:1,mul:1,kan:1},kan:{},st:{fast:0,eff:0,wins:0,nodmg:0,correct:0}};}
-function fix(o){const f=fresh();if(!o||typeof o!=='object')return f;for(const k in f)if(o[k]===undefined)o[k]=f[k];o.st=Object.assign(f.st,o.st);o.skill=Object.assign(f.skill,o.skill);return o;}
+function fresh(){return {v:2,t:0,lv:1,exp:0,gems:0,open:0,stars:{},tower:0,dex:{},shiny:{},kuku:{},robes:['night'],robe:'night',eq:{staff:'wood',aura:'none',charm:'none'},drops:{},seen:[],pals:{},pal:null,daily:null,ach:{},skill:{add:1,sub:1,mul:1,kan:1},kan:{},st:{fast:0,eff:0,wins:0,nodmg:0,correct:0}};}
+function fix(o){const f=fresh();if(!o||typeof o!=='object')return f;if(!o.v||o.v<2){o.open=[0,12,24,36,48,60,60][Math.min(6,o.open||0)]||0;o.stars={};o.v=2;}for(const k in f)if(o[k]===undefined)o[k]=f[k];o.st=Object.assign(f.st,o.st);o.skill=Object.assign(f.skill,o.skill);return o;}
 let P=fresh();
 try{P=fix(JSON.parse(localStorage.getItem(KEY)));}catch(e){}
 let db=null,uid=null;
@@ -791,7 +811,7 @@ function setMode(m){if(G.screen!=='play'||busy||m===R.mode)return;R.mode=m;if(m!
 function modeMsg(){if(R.mode!=='mul'&&R.last===R.mode&&R.sn>=2)return 'つかれ ちゅう！ ちがう まほう に かえると つよく なるよ';return R.mode==='mul'?'かいふく まほう！ こたえ を 入れよう':R.mode==='kan'?(q&&q.typed?'かみなり の まほう！ よみ を うちこもう':'かみなり の まほう！ よみ を えらぼう'):MODE[R.mode].n+' の まほう！ こたえ を 入れよう';}
 function nextQ(){q=makeQ(R.mode);input='';kin='';busy=false;hClose();drawTabs();$('ans').classList.remove('ng');
   $('hbtn').classList.toggle('hide',!((q.op==='add'||q.op==='sub')&&(q.a>=10||q.b>=10)));
-  const K=q.op==='kan',T=K&&(R.tower||R.sid>=3);q.typed=T;
+  const K=q.op==='kan',T=K&&(R.tower||ST[R.sid].typed);q.typed=T;
   q.T=TL[q.L]+(T?[...q.ans].length*1.3+2:0)+(charm('serpent')?1:0);
   $('kq').classList.toggle('hide',!K);$('qt').classList.toggle('hide',K);$('chs').classList.toggle('hide',!K||T);$('kana').classList.toggle('hide',!T);$('pad').classList.toggle('hide',K);
   $('kqs').classList.toggle('hide',T);$('kin').classList.toggle('hide',!T);drawKin();
@@ -1024,7 +1044,7 @@ function hideBanner(){$('banner').classList.add('hide');}
 function startRun(sid){
   const s=ST[sid];
   R={sid,tower:!!s.tower,ei:0,floor:1,php:pmax(),combo:0,n:0,tsum:0,best:null,eff:0,gems:0,hurt:0,kills:0,news:[],newKuku:0,newKan:0,lvup:0,mode:'add',prev:'add',gauge:0,shield:charm('golem')?15:0,t0:performance.now(),charge:false,last:null,sn:0,cnt:{add:0,sub:0,mul:0,kan:0},rec:pick(['sub','mul','kan']),palOn:!!(P.pal&&P.pals&&P.pals[P.pal]),palN:0};ensureDaily();palShow();
-  R.list=s.tower?null:s.e.map(id=>mkEnemy(id,1,s.g));R.en=s.tower?towerEnemy(1):R.list[0];R.hp=R.en.hp;
+  R.list=s.tower?null:s.e.map(id=>mkEnemy(id,s.hs,s.g));R.en=s.tower?towerEnemy(1):R.list[0];R.hp=R.en.hp;
   hideBanner();['pl','mon'].forEach(i=>$(i).classList.remove('dead','hurt','hit','cast','lunge','angry'));
   arena.classList.remove('idle');G.gem=undefined;showEnemy(true);updTop();show('play');if(R.en.shiny)banner2();nextQ();
 }
@@ -1035,7 +1055,8 @@ function finish(win){
   else if(win){const avg=R.tsum/Math.max(1,R.n),hpr=R.php/pmax();stars=hpr>=.6&&avg<=6?3:hpr>=.3||avg<=10?2:1;
     P.st.wins++;if(R.hurt===0)P.st.nodmg++;
     const prev=P.stars[R.sid]||0;if(stars>prev)P.stars[R.sid]=stars;
-    R.gems+=10*stars;if(R.sid>=P.open&&R.sid<ST.length-1){P.open=R.sid+1;R.news.push('「'+ST[R.sid+1].n+'」が ひらいた！');}}
+    R.gems+=10*stars;if(R.sid>=P.open&&R.sid<TOWER-1){P.open=R.sid+1;R.news.push('「'+ST[R.sid+1].n+'」が ひらいた！');}if(R.sid===TOWER_OPEN-1&&P.open>=TOWER_OPEN-1)R.news.push('「むげんの とう」に いける ように なった！');
+    if(R.sid===TOWER-2&&!P.allClear){P.allClear=1;R.news.push('100 ステージ ぜんぶ クリア！ おめでとう！');}}
   if(R.newKuku)R.news.push('九九ボード が '+R.newKuku+'こ ひかった！');
   if(R.newKan)R.news.push('かんじ ずかん に '+R.newKan+'こ ふえた！');
   if(win&&!R.tower)qprog('win');
@@ -1067,12 +1088,22 @@ function drawQuests(){ensureDaily();const d=P.daily,all=d.quests.every(x=>x.done
     const p=pt($('pl'),.5,.4);for(let i=0;i<3;i++)setTimeout(()=>burst(W/2,H*.5,50,['#ffffff','#ffe27a','#ffd23f'],{sp:[2,10],life:[30,60],size:[3,8],shape:'star'}),i*200);
     popAt({x:W/2,y:H*.45},'+50','たからばこ！ いし と けいけんち','#ffd23f',true);home();};}
 function gainP(x){P.exp+=x;while(P.exp>=need(P.lv)){P.exp-=need(P.lv);P.lv++;}}
+function drawStages(){
+  if(G.world===undefined||G.lastOpen!==P.open){G.world=Math.min(9,Math.floor(Math.min(P.open,99)/10));G.lastOpen=P.open;}
+  const w=G.world,W=WORLDS[w],first=ST[w*10],last=ST[w*10+9],wOpen=w*10<=P.open;
+  const learn=`＋${LNAME.add[last.cap[0]]} ／ −${LNAME.sub[last.cap[1]]} ／ ×${LNAME.mul[last.cap[2]]} ／ 漢${LNAME.kan[last.cap[3]]}${last.typed?'（キーボード）':''}`;
+  const tiles=Array.from({length:10},(_,j)=>{const i=w*10+j,s=ST[i],open=i<=P.open,st=P.stars[i]||0;
+    return `<button class="tile${s.boss?' boss':''}${i===P.open?' next':''}" data-s="${i}" ${open?'':'disabled'}><b>${s.boss?'ボス':(w+1)+'-'+(j+1)}</b><span>${open?'★'.repeat(st)+'☆'.repeat(3-st):'・・・'}</span></button>`;}).join('');
+  const tw=P.open>=TOWER_OPEN;
+  $('stages').innerHTML=`<div class="wh"><button class="wn" data-wd="-1" ${w===0?'disabled':''} aria-label="まえ の ワールド">◀</button><div class="wt"><small>ワールド ${w+1} / 10</small>${wOpen?W.n:'？？？'}</div><button class="wn" data-wd="1" ${w===9?'disabled':''} aria-label="つぎ の ワールド">▶</button></div>
+    <div class="wl">${wOpen?'まなぶ こと：'+learn:'まえ の ワールド を クリア しよう'}</div><div class="tiles">${tiles}</div>
+    <button class="stg tower" data-s="${TOWER}" ${tw?'':'disabled'}><span class="no">∞</span><span class="nm">${tw?'むげんの とう':'？？？'}<small>${tw?'どこまで のぼれる？':'ステージ '+TOWER_OPEN+' を クリア すると ひらく'}</small></span><span class="sr">${tw&&P.tower?'さいこう '+P.tower+'かい':''}</span></button>
+    <div class="prog">クリア した ステージ：${Math.min(P.open,100)} / 100</div>`;}
 function home(){
   R=null;drawQuests();palShow();G.gem=undefined;applyRobe();$('pl').classList.remove('dead','hurt','cast');showEnemy(false);
   $('hlv').textContent='Lv'+P.lv;$('hskill').innerHTML=OPS.map(o=>`<span style="color:${MODE[o].c}">${MODE[o].s} ${OPN[o]} Lv${Math.max(1,Math.floor(P.skill[o]))}</span>`).join('');$('hnext').textContent=need(P.lv)-P.exp;$('xbar').style.width=(P.exp/need(P.lv)*100)+'%';
   $('hgem').innerHTML=GEM+' '+P.gems;
-  $('stages').innerHTML=ST.map((s,i)=>{const open=i<=P.open,st=P.stars[i]||0;
-    return `<button class="stg${s.tower?' tower':''}" data-s="${i}" ${open?'':'disabled'}><span class="no">${s.tower?'∞':i+1}</span><span class="nm">${open?s.n:'？？？'}<small>${open?s.d:'まえ の ステージ を クリア しよう'}</small></span><span class="sr">${s.tower?(P.tower?'さいこう '+P.tower+'かい':''):open?'★'.repeat(st)+'☆'.repeat(3-st):''}</span></button>`;}).join('');
+  drawStages();
   show('home');
 }
 function col(){
@@ -1132,7 +1163,7 @@ addEventListener('keydown',e=>{if(G.screen!=='play')return;const m={'+':'add','-
   if(q&&q.typed){if(e.key==='Backspace')kpress('del');else if(e.key==='Enter'){e.preventDefault();kpress('go');}else if(/^[ぁ-ん]$/.test(e.key))kpress(e.key);return;}
   if(q&&q.op==='kan'){const i='1234'.indexOf(e.key);if(i>=0){const b=$('chs').children[i];if(b&&!b.disabled)choose(b);}return;}
   if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('del');else if(e.key==='Enter'){e.preventDefault();press('go');}});
-$('stages').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)startRun(+b.dataset.s);});
+$('stages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.wd){G.world=Math.max(0,Math.min(9,G.world+ +b.dataset.wd));drawStages();return;}startRun(+b.dataset.s);});
 $('toCol').addEventListener('click',col);
 $('cback').addEventListener('click',home);
 $('rhome').addEventListener('click',home);
