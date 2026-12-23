@@ -7,6 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101422">
 <meta name="claude:search" content="「カズマギア」は小学2年生向けのダークファンタジー風・計算まほうバトルRPG。月夜の戦場で剣と杖を持つ黒髪の魔法剣士カズマがモンスターと戦い、たし算でほのお、ひき算でみずの魔法、かけ算で回復。早く答えるほど強い。5つのステージと無限の塔、モンスター図鑑、九九ボード、称号、ローブ集め、レベルアップでやり込める算数ゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1270,5 +1271,6 @@ function renderHero(){const g=$('heroImg'),d=$('heroDraw'),st=$('staff');if(!g)r
 applyRobe();fit();home();requestAnimationFrame(loop);cloud();
 }
 </script>
+<script>if('serviceWorker'in navigator&&/onrender\.com$|^localhost$|^127\./.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
