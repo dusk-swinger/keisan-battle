@@ -862,7 +862,7 @@ function gemColor(cr,fx){const st=$('staff');if(!st)return;
   const ls=st.querySelectorAll('linearGradient stop');ls.forEach((x,i)=>x.setAttribute('stop-color',cr[i]||cr[1]));
   st.querySelectorAll('radialGradient stop').forEach(x=>x.setAttribute('stop-color',cr[1]));
   const pl=$('pl');pl.style.setProperty('--cr1',cr[0]);pl.style.setProperty('--cr2',cr[1]);pl.style.setProperty('--cr3',cr[2]);
-  if(fx){const p=pt(pl,.89,.09);ring(p.x,p.y,cr[1],40,22,4);burst(p.x,p.y,14,[cr[0],cr[1]],{sp:[1,4],life:[12,24],size:[1.5,3]});}}
+  if(fx){const p=castPt();ring(p.x,p.y,cr[1],40,22,4);burst(p.x,p.y,14,[cr[0],cr[1]],{sp:[1,4],life:[12,24],size:[1.5,3]});}}
 function drawTabs(){if(G.gem!==R.mode){gemColor(GEMC[R.mode],G.gem!==undefined);G.gem=R.mode;}$('tabs').querySelectorAll('button').forEach(b=>{const m=b.dataset.m;b.setAttribute('aria-pressed',String(m===R.mode));b.classList.toggle('rec',m===R.rec);b.classList.toggle('tired',m!=='mul'&&R.last===m&&R.sn>=2);});const c=MODE[R.mode].c;$('qbox').style.setProperty('--c',c);$('pad').style.setProperty('--c',c);$('chs').style.setProperty('--c',c);$('kana').style.setProperty('--c',c);}
 function setMode(m){if(G.screen!=='play'||busy||m===R.mode)return;R.mode=m;if(m!=='mul')R.prev=m;nextQ();}
 function modeMsg(){if(R.mode!=='mul'&&R.last===R.mode&&R.sn>=2)return 'つかれ ちゅう！ ちがう まほう に かえると つよく なるよ';return R.mode==='mul'?'かいふく まほう！ こたえ を 入れよう':R.mode==='kan'?(q&&q.typed?'かみなり の まほう！ よみ を うちこもう':'かみなり の まほう！ よみ を えらぼう'):MODE[R.mode].n+' の まほう！ こたえ を 入れよう';}
@@ -1008,7 +1008,7 @@ function castAttack(p,sec,full){
   const fat=Math.max(.55,1-.15*(R.sn-1)),chg=R.charge?1.5:1;R.charge=false;
   R.note=(chg>1?'チャージ×1.5 ':'')+(fat<1?'つかれ×'+fat.toFixed(2).replace(/0$/,''):'');
   const bonus=(R.combo>=3?5:0)+Math.floor((P.lv-1)/2)+staffAtk()+(charm('orc')?4:0),dmg=Math.max(1,Math.round(p*mult*fat*chg))+bonus;
-  const s=pt($('pl'),.89,.09),t=pt($('mon'),.42,.55),feet=pt($('pl'),.5,.96);
+  const s=castPt(),t=pt($('mon'),.42,.55),feet=pt($('pl'),.5,.96);
   $('pl').style.setProperty('--c',c);cls($('pl'),'cast');
   fxs.push({k:'mc',x:feet.x,y:feet.y,r:Math.min(72,W*.15),flat:.3,life:60,age:0,color:c});
   fxs.push({k:'mc',x:s.x,y:s.y,r:26,life:40,age:0,color:c});
@@ -1054,7 +1054,7 @@ function castHeal(h){
   const add=Math.min(pmax()-R.php,h),over=h-add;R.php+=add;if(over>0)R.shield=Math.min(40,R.shield+over);
   R.charge=true;R.last='mul';R.sn=0;{const m=R.palOn&&MB[P.pal];if(m&&PALS[m.sp].k!=='atk'&&R.palN>=3)palAct(pt($('mon'),.42,.55));}
   setTimeout(()=>{popAt({x:mid.x,y:mid.y-20},'+'+h,(add?(over?'かいふく＆バリア':'かいふく'):'バリア')+' ＋ チャージ！',c,false);updHP();
-    const sp=pt($('pl'),.89,.09);ring(sp.x,sp.y,'#ffe14a',60,30,5);burst(sp.x,sp.y,24,['#ffffff','#ffe14a'],{sp:[1,5],life:[15,30],size:[1.5,3.5],shape:'star'});},250);
+    const sp=castPt();ring(sp.x,sp.y,'#ffe14a',60,30,5);burst(sp.x,sp.y,24,['#ffffff','#ffe14a'],{sp:[1,5],life:[15,30],size:[1.5,3.5],shape:'star'});},250);
   R.mode=R.prev;{const run=R;setTimeout(()=>{if(R!==run||R.php<=0||G.screen!=='play')return;nextQ();$('msg').textContent='まりょく チャージ！ つぎ の こうげき は 1.5ばい！';},900);}
 }
 function enemyAttack(){
@@ -1241,8 +1241,11 @@ $('cbody').addEventListener('click',e=>{
    hero/staff_ID.png … つえ（いちばん うえ）。ない とき は いま の つえ を かく
    hero.png だけ ある とき は それ 1まい を つかう */
 const HIMG={};
+/* まほう が でる いち（画像 の とき は 手 の あたり） */
+function castPt(){return G.heroImg?pt($('pl'),.79,.40):pt($('pl'),.89,.09);}
 function renderHero(){const g=$('heroImg'),d=$('heroDraw'),st=$('staff');if(!g)return;
   const body=HIMG['hero/body.png'],single=HIMG['hero.png'];
+  G.heroImg=!!(body||single);
   if(!body&&!single){g.innerHTML='';d.style.display='';if(st.parentNode!==d)d.insertBefore(st,d.lastElementChild.previousElementSibling);return;}
   d.style.display='none';const im=h=>`<image href="${h}" x="0" y="0" width="160" height="220" preserveAspectRatio="xMidYMax meet"/>`;
   if(!body){g.innerHTML=im('hero.png');return;}
@@ -1250,7 +1253,7 @@ function renderHero(){const g=$('heroImg'),d=$('heroDraw'),st=$('staff');if(!g)r
   let h='';if(HIMG['hero/robe_'+r+'_back.png'])h+=im('hero/robe_'+r+'_back.png');h+=im('hero/body.png');
   if(HIMG['hero/robe_'+r+'.png'])h+=im('hero/robe_'+r+'.png');
   const sImg=HIMG['hero/staff_'+sid+'.png'];if(sImg)h+=im('hero/staff_'+sid+'.png');
-  g.innerHTML=h;if(!sImg)g.appendChild(st);}
+  g.innerHTML=h;G.heroImg=true;}
 {let t=0;const re=()=>{clearTimeout(t);t=setTimeout(renderHero,50);};
   const files=['hero.png','hero/body.png'].concat(ROBES.flatMap(r=>['hero/robe_'+r.id+'.png','hero/robe_'+r.id+'_back.png']),STAFFS.map(x=>'hero/staff_'+x.id+'.png'));
   for(const f of files){const i=new Image();i.onload=()=>{HIMG[f]=true;re();};i.src=f;}}
