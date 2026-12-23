@@ -236,7 +236,13 @@ h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:24px;line-
 #hboard .hp b{font-size:1.3em}
 #hboard .hi{display:inline-block;min-width:2.4em;background:#fff;border-bottom:4px solid #d9400f;border-radius:6px 6px 0 0;font-size:1.4em;font-weight:900;text-align:center}
 #hboard .hi.ng{animation:ng .4s;border-color:var(--hp);color:var(--hp)}
-#hboard .hs{font-size:11px;color:#5a4a2a;line-height:1.3}
+#hboard .hs{font-size:11px;color:#5a4a2a;line-height:1.3;min-height:1.3em}
+#hboard .hs.ng{color:#d9400f;animation:ng .4s}
+#hboard .hb{display:flex;gap:10px}
+#hboard .hb button{min-height:40px;min-width:110px;border-radius:10px;background:#5a3a08;color:#ffe9a8;font-size:16px;font-weight:900;box-shadow:0 3px 0 #2a1a04}
+#hboard .hb button:active{transform:translateY(2px);box-shadow:none}
+#hboard .tap{cursor:pointer;color:#d9400f;background:#ffe9a8;border-radius:8px;outline:3px dashed #d9400f;animation:tapme 1s ease-in-out infinite}
+@keyframes tapme{50%{transform:scale(1.15)}}
 .qtxt{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:min(clamp(34px,7dvh,58px),11vw);line-height:1;letter-spacing:.02em;display:flex;justify-content:center;align-items:center;gap:.25em;flex-wrap:nowrap;white-space:nowrap;height:var(--qh);overflow:hidden}
 .ans{display:inline-block;min-width:2em;border-bottom:5px solid var(--c);color:#1a1206;background:#fff;border-radius:8px 8px 0 0;padding:0 .15em}
 #qop{color:color-mix(in srgb,var(--c) 75%,#000)}
@@ -793,34 +799,44 @@ let HS=null;
 function hClose(){if(HS)HS.open=false;$('hboard').classList.add('hide');$('hbtn').classList.remove('on');}
 function hOpen(){if(!q||busy||G.screen!=='play'||!(q.op==='add'||q.op==='sub'))return;
   if(HS&&HS.open&&HS.q===q){hClose();return;}
-  const a=q.a,b=q.b;HS={open:true,q,step:0,inp:'',a,b,oa:a%10,ob:b%10,ta:Math.floor(a/10),tb:Math.floor(b/10),r:[null,null,null],carry:0,borrow:0};
-  if(q.op==='sub')HS.borrow=HS.oa<HS.ob?1:0;
+  const a=q.a,b=q.b;HS={open:true,q,step:0,inp:'',a,b,oa:a%10,ob:b%10,ta:Math.floor(a/10),tb:Math.floor(b/10),r:[null,null,null],carry:0,borrow:0,need:a%10<b%10,phase:q.op==='sub'?'ask':'calc',tip:''};
   input='';drawAns();$('hbtn').classList.add('on');$('hboard').classList.remove('hide');hDraw();}
 function hStep(){const h=HS,add=q.op==='add';
-  if(h.step===0)return add?{lab:'いち の くらい',ex:`${h.oa} ＋ ${h.ob}`,ans:h.oa+h.ob}:{lab:'いち の くらい',ex:h.borrow?`${10+h.oa} − ${h.ob}`:`${h.oa} − ${h.ob}`,ans:(h.borrow?10:0)+h.oa-h.ob,note:h.borrow?`${h.oa} から ${h.ob} は ひけない → じゅう の くらい から 10 かりる`:''};
+  if(h.step===0)return add?{lab:'いち の くらい',ex:`${h.oa} ＋ ${h.ob}`,ans:h.oa+h.ob}:{lab:'いち の くらい',ex:`${(h.borrow?10:0)+h.oa} − ${h.ob}`,ans:(h.borrow?10:0)+h.oa-h.ob,note:h.borrow?`かりた 10 と ${h.oa} で ${10+h.oa}。${10+h.oa} から ${h.ob} を ひこう`:''};
   return add?{lab:'じゅう の くらい',ex:(h.carry?`${h.carry} ＋ `:'')+`${h.ta} ＋ ${h.tb}`,ans:h.carry+h.ta+h.tb,note:h.carry?'くりあがり の 1 も たそう':''}
-            :{lab:'じゅう の くらい',ex:`${h.ta-h.borrow} − ${h.tb}`,ans:h.ta-h.borrow-h.tb,note:h.borrow?'かした ので 1 へって いるよ':''};}
+            :{lab:'じゅう の くらい',ex:`${h.ta-h.borrow} − ${h.tb}`,ans:h.ta-h.borrow-h.tb,note:h.borrow?`10 を かした ので ${h.ta} は ${h.ta-h.borrow} に なったよ`:''};}
 function hDraw(){const h=HS,add=q.op==='add',st=h.step<2?hStep():null,hl=c=>st&&((h.step===0&&c===3)||(h.step===1&&c===2))?' hl':'';
-  const d=(n,p)=>n>=10**p?Math.floor(n/10**p)%10:'';
   const mk=[' ','','',''];if(add&&h.carry)mk[2]='1';if(!add&&h.borrow)mk[2]=String(h.ta-1),mk[3]='10';
   const aT=(!add&&h.borrow)?`<s>${h.ta}</s>`:(h.ta||'');
+  const tap=h.phase==='borrow'?' tap':'';
   const rc=i=>{const v=h.r[i];return v===null?'':v;};
-  const cur=i=>(st&&h.step===(i===0?0:1)&&i<2)?' cur':'';
+  const cur=i=>(st&&h.phase==='calc'&&h.step===(i===0?0:1)&&i<2)?' cur':'';
   let g='';
   g+=mk.map((m,i)=>`<span class="mk${hl(i)}">${m}</span>`).join('');
-  g+=`<span></span><span></span><span class="${hl(2)}">${aT}</span><span class="${hl(3)}">${h.oa}</span>`;
+  g+=`<span></span><span></span><span class="${hl(2)}${tap}" ${tap?'data-bw="1" role="button"':''}>${aT}</span><span class="${hl(3)}">${h.oa}</span>`;
   g+=`<span>${add?'＋':'−'}</span><span></span><span class="${hl(2)}">${h.tb||''}</span><span class="${hl(3)}">${h.ob}</span>`;
   g+='<span class="ln"></span>';
   g+=`<span></span><span class="cell">${rc(2)}</span><span class="cell${hl(2)}${cur(1)}">${rc(1)}</span><span class="cell${hl(3)}${cur(0)}">${rc(0)}</span>`;
-  const p=st?`<div class="hp">${st.lab}：<b>${st.ex} ＝</b><span class="hi" id="hi">${h.inp||'&nbsp;'}</span></div><div class="hs">${st.note||'キーボード で こたえて「まほう！」'}</div>`
-    :`<div class="hp"><b>こたえ は ${q.ans}！</b></div><div class="hs">「まほう！」を おして こうげき しよう</div>`;
+  let p;
+  if(!st)p=`<div class="hp"><b>こたえ は ${q.ans}！</b></div><div class="hs">「まほう！」を おして こうげき しよう</div>`;
+  else if(h.phase==='ask')p=`<div class="hp">いち の くらい：<b>${h.oa} − ${h.ob}</b> は ひける？</div><div class="hb"><button type="button" data-hc="yes">ひける</button><button type="button" data-hc="no">ひけない</button></div><div class="hs" id="htip">${h.tip}</div>`;
+  else if(h.phase==='borrow')p=`<div class="hp"><b>じゅう の くらい から 10 を かりよう！</b></div><div class="hs" id="htip">${h.tip||'うえ の「'+h.ta+'」を タップ して 10 を かりてね'}</div>`;
+  else p=`<div class="hp">${st.lab}：<b>${st.ex} ＝</b><span class="hi" id="hi">${h.inp||'&nbsp;'}</span></div><div class="hs">${st.note||'キーボード で こたえて「まほう！」'}</div>`;
   $('hboard').innerHTML='<button class="hx" type="button" data-hx="1">とじる</button><div class="hg">'+g+'</div>'+p;}
+function hChoice(v){const h=HS;if(!h||h.phase!=='ask')return;
+  if(v==='no'&&h.need){h.phase='borrow';h.tip='';tone(988,.08,'triangle');}
+  else if(v==='yes'&&!h.need){h.phase='calc';h.tip='';tone(988,.08,'triangle');}
+  else{tone(160,.2,'sawtooth');h.tip=h.need?`${h.oa} は ${h.ob} より 小さい から、その まま では ひけないよ`:`${h.oa} は ${h.ob} より 大きい（おなじ）から ひけるよ`;hDraw();const t=$('htip');if(t)cls(t,'ng');return;}
+  hDraw();}
+function hBorrow(){const h=HS;if(!h||h.phase!=='borrow')return;h.borrow=1;h.phase='calc';
+  [523,784].forEach((f,i)=>tone(f,.12,'triangle',null,.08,i*.08));hDraw();}
 function hpress(k){const h=HS;if(h.step>=2){if(k==='go'){input=String(q.ans);hClose();check();}return;}
+  if(h.phase!=='calc'){const t=$('htip');if(t&&k!=='del'){t.textContent=h.phase==='ask'?'まず「ひける」か「ひけない」か えらんでね':'うえ の「'+h.ta+'」を タップ して 10 を かりてね';cls(t,'ng');}return;}
   if(k==='del'){h.inp=h.inp.slice(0,-1);}
   else if(k==='go'){if(!h.inp)return;const st=hStep();
     if(+h.inp===st.ans){tone(988,.08,'triangle');
       if(h.step===0){h.r[0]=st.ans%10;if(q.op==='add')h.carry=st.ans>=10?1:0;h.step=1;
-        if(q.op==='add'&&h.ta===0&&h.tb===0&&!h.carry)h.step=2;else if(q.op==='sub'&&h.ta-h.borrow-h.tb===0&&h.tb===0&&h.ta-h.borrow===0)h.step=2;if(h.step===2){input=String(q.ans);drawAns();}}
+        if(q.op==='add'&&h.ta===0&&h.tb===0&&!h.carry)h.step=2;else if(q.op==='sub'&&h.tb===0&&h.ta-h.borrow===0)h.step=2;if(h.step===2){input=String(q.ans);drawAns();}}
       else{const v=st.ans;h.r[1]=v%10;if(v>=10)h.r[2]=Math.floor(v/10);if(q.op==='sub'&&v===0)h.r[1]='';h.step=2;input=String(q.ans);drawAns();}
       h.inp='';}
     else{tone(160,.2,'sawtooth');h.inp='';hDraw();const e=$('hi');if(e)cls(e,'ng');return;}}
@@ -1043,7 +1059,7 @@ $('tabs').innerHTML=Object.entries(MODE).map(([k,v])=>`<button data-m="${k}" sty
   $('kana').addEventListener('pointerdown',e=>{const b=e.target.closest('.fk');if(!b)return;e.preventDefault();ktog(b.dataset.f,b);});
   $('kana').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;tgEnd();if(b.dataset.v!=='nx')kpress(b.dataset.v);});}
 $('hbtn').addEventListener('click',hOpen);
-$('hboard').addEventListener('click',e=>{if(e.target.closest('[data-hx]'))hClose();});
+$('hboard').addEventListener('click',e=>{if(e.target.closest('[data-hx]')){hClose();return;}const c=e.target.closest('[data-hc]');if(c){hChoice(c.dataset.hc);return;}if(e.target.closest('[data-bw]'))hBorrow();});
 $('chs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)choose(b);});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
 $('pad').innerHTML=['7','8','9','4','5','6','1','2','3','del','0','go'].map(k=>`<button data-k="${k}" class="${k==='del'?'del':k==='go'?'go':''}">${k==='del'?'けす':k==='go'?'まほう！':k}</button>`).join('');
