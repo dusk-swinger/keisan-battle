@@ -1238,11 +1238,13 @@ $('cbody').addEventListener('click',e=>{
 /* 主人公の画像レイヤー（すべて おなじ サイズ・おなじ いち で かさねる）
    hero/body.png ……… からだ（かお・かみ・ふく の した）
    hero/robe_ID.png …… ローブ（からだ の うえ に かさねる）  hero/robe_ID_back.png …… ローブ の うしろ がわ（マント など、からだ の した）
-   hero/staff_ID.png … つえ（いちばん うえ）。ない とき は いま の つえ を かく
+   hero/staff_ID.png … つえ（からだ の うえ）
+   hero/hand.png …… つえ を にぎる 手（つえ の うえ に かさねる）
+  。ない とき は いま の つえ を かく
    hero.png だけ ある とき は それ 1まい を つかう */
 const HIMG={};
 /* まほう が でる いち（画像 の とき は 手 の あたり） */
-function castPt(){return G.heroImg?(G.staffImg?pt($('pl'),.89,.06):pt($('pl'),.79,.40)):pt($('pl'),.89,.09);}
+function castPt(){return G.heroImg?(G.staffImg?pt($('pl'),.84,.10):pt($('pl'),.79,.40)):pt($('pl'),.89,.09);}
 function renderHero(){const g=$('heroImg'),d=$('heroDraw'),st=$('staff');if(!g)return;
   const body=HIMG['hero/body.png'],single=HIMG['hero.png'];
   G.heroImg=!!(body||single);
@@ -1252,10 +1254,10 @@ function renderHero(){const g=$('heroImg'),d=$('heroDraw'),st=$('staff');if(!g)r
   const r=P.robe||'night',sid=(STAFFS.find(x=>x.id===(P.eq&&P.eq.staff)&&x.c(P))||STAFFS[0]).id;
   let h='';if(HIMG['hero/robe_'+r+'_back.png'])h+=im('hero/robe_'+r+'_back.png');h+=im('hero/body.png');
   if(HIMG['hero/robe_'+r+'.png'])h+=im('hero/robe_'+r+'.png');
-  const sImg=HIMG['hero/staff_'+sid+'.png'];if(sImg)h+=im('hero/staff_'+sid+'.png');
+  const sImg=HIMG['hero/staff_'+sid+'.png'];if(sImg){h+=im('hero/staff_'+sid+'.png');if(HIMG['hero/hand.png'])h+=im('hero/hand.png');}
   g.innerHTML=h;G.heroImg=true;G.staffImg=!!sImg;}
 {let t=0;const re=()=>{clearTimeout(t);t=setTimeout(renderHero,50);};
-  const files=['hero.png','hero/body.png'].concat(ROBES.flatMap(r=>['hero/robe_'+r.id+'.png','hero/robe_'+r.id+'_back.png']),STAFFS.map(x=>'hero/staff_'+x.id+'.png'));
+  const files=['hero.png','hero/body.png','hero/hand.png'].concat(ROBES.flatMap(r=>['hero/robe_'+r.id+'.png','hero/robe_'+r.id+'_back.png']),STAFFS.map(x=>'hero/staff_'+x.id+'.png'));
   for(const f of files){const i=new Image();i.onload=()=>{HIMG[f]=true;re();};i.src=f;}}
 applyRobe();fit();home();requestAnimationFrame(loop);cloud();
 }
