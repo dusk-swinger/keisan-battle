@@ -575,7 +575,13 @@ function applyRobe(){P.eq=P.eq||{staff:'wood',aura:'none'};
 const staffAtk=()=>(STAFFS.find(x=>x.id===(P.eq&&P.eq.staff)&&x.c(P))||STAFFS[0]).atk;
 
 /* ---------- monster art ---------- */
+/* 敵の画像：enemy/ID.png があれば その画像 を つかう（きんいろ は enemy/ID_gold.png、なければ 色 を かえて つかう） */
+const MIMG={};
 function monSVG(m,shiny,pre){
+  if(MIMG[m.id]){const e=EL[m.el],id=pre+m.id+(shiny?'s':''),gold=shiny&&MIMG[m.id+'_gold'],aura=shiny?SHINY.aura:e.aura;
+    return `<defs><radialGradient id="${id}au"><stop offset="0" stop-color="${aura}" stop-opacity=".45"/><stop offset="1" stop-color="${aura}" stop-opacity="0"/></radialGradient></defs>`
+      +(m.tier===3||shiny?`<ellipse cx="125" cy="140" rx="118" ry="105" fill="url(#${id}au)"/>`:'')
+      +`<ellipse cx="125" cy="230" rx="96" ry="9" fill="rgba(0,0,0,.6)"/><image href="enemy/${gold?m.id+'_gold':m.id}.png" x="0" y="0" width="240" height="240" preserveAspectRatio="xMidYMax meet"${shiny&&!gold?' style="filter:sepia(1) saturate(3.5) hue-rotate(-12deg) brightness(1.15)"':''}/>`;}
   const e=Object.assign({},EL[m.el],shiny?SHINY:{}),t=m.tier,id=pre+m.id+(shiny?'s':''),d=e.c2,B=`url(#${id}b)`,GL=`url(#${id}gl)`,K='#0b0806';
   const eyeG=(x,y,w,h)=>`<path d="M${x} ${y} L${x+w} ${y-h*.4} L${x+w*.85} ${y+h*.6} L${x+w*.1} ${y+h*.6}Z" fill="${e.eye}" filter="${GL}"/>`;
   const teeth=(x,y,n,gap,h)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*gap} ${y} l${gap*.45} ${h} l${gap*.45} ${-h}Z" fill="#f0e8d4"/>`).join('');
@@ -1217,6 +1223,8 @@ $('cbody').addEventListener('click',e=>{
 {const hi=new Image();hi.onload=()=>{const g=$('heroDraw');if(!g)return;g.style.display='none';
   const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('href','hero.png');im.setAttribute('x','0');im.setAttribute('y','0');im.setAttribute('width','160');im.setAttribute('height','220');im.setAttribute('preserveAspectRatio','xMidYMax meet');
   $('pl').appendChild(im);};hi.src='hero.png';}
+{let n=0,t=0;const re=()=>{clearTimeout(t);t=setTimeout(()=>{if(R)showEnemy(false);else showEnemy(false);palShow();if(G.screen==='col')col();},50);};
+  for(const m of MON)for(const k of [m.id,m.id+'_gold']){const im=new Image();im.onload=()=>{MIMG[k]=true;re();};im.src='enemy/'+k+'.png';}}
 applyRobe();fit();home();requestAnimationFrame(loop);cloud();
 }
 </script>
