@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://keisan-battle.onrender.com/sitemap.xml
