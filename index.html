@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>けいさんバトル</title>
-<meta name="claude:search" content="小学2年生向けのダークファンタジー風・計算まほうバトルRPG。月夜の戦場でフードの魔法使いがモンスターと戦い、たし算でほのお、ひき算でみずの魔法、かけ算で回復。早く答えるほど強い。5つのステージと無限の塔、モンスター図鑑、九九ボード、称号、ローブ集め、レベルアップでやり込める算数ゲーム。">
+<meta name="claude:search" content="小学2年生向けのダークファンタジー風・計算まほうバトルRPG。月夜の戦場で剣と杖を持つ黒髪の魔法剣士がモンスターと戦い、たし算でほのお、ひき算でみずの魔法、かけ算で回復。早く答えるほど強い。5つのステージと無限の塔、モンスター図鑑、九九ボード、称号、ローブ集め、レベルアップでやり込める算数ゲーム。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -108,34 +108,63 @@ body.nkb #pal{width:min(14vw,9dvh)}
       <div class="gl"><span>こうげき</span><div class="bar"><div id="gauge" style="width:0"></div></div></div>
     </div>
   </div>
-  <svg id="pl" class="ch" viewBox="0 0 160 220" role="img" aria-label="まほうつかい">
+  <svg id="pl" class="ch" viewBox="0 0 160 220" role="img" aria-label="まほうけんし">
     <defs>
       <linearGradient id="wCloak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--r1)"/><stop offset=".55" style="stop-color:var(--r2)"/><stop offset="1" style="stop-color:var(--r3)"/></linearGradient>
       <linearGradient id="wCape" x1="1" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--r2)"/><stop offset="1" style="stop-color:var(--r3)"/></linearGradient>
-      <linearGradient id="wCrys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cr1)"/><stop offset=".45" style="stop-color:var(--cr2)"/><stop offset="1" style="stop-color:var(--cr3)"/></linearGradient>
-      <radialGradient id="wHalo"><stop offset="0" style="stop-color:var(--cr2);stop-opacity:.9"/><stop offset=".45" style="stop-color:var(--cr2);stop-opacity:.25"/><stop offset="1" style="stop-color:var(--cr2);stop-opacity:0"/></radialGradient>
+      <linearGradient id="wScarf" x1="1" y1="0" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cr2)"/><stop offset=".45" style="stop-color:var(--cr3)"/><stop offset="1" style="stop-color:var(--r2)"/></linearGradient>
+      <linearGradient id="wSil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f3f8"/><stop offset=".5" stop-color="#9aa3b4"/><stop offset="1" stop-color="#4a5060"/></linearGradient>
+      <linearGradient id="wSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6d2"/><stop offset="1" stop-color="#e8b898"/></linearGradient>
+      <linearGradient id="wHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3350"/><stop offset=".5" stop-color="#11141f"/><stop offset="1" stop-color="#05060a"/></linearGradient>
+      <radialGradient id="wIris" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" style="stop-color:var(--eye)"/><stop offset="1" stop-color="#0a3a6a"/></radialGradient>
+      <linearGradient id="wBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bff3ff"/><stop offset="1" stop-color="#3aa0d8"/></linearGradient>
       <filter id="wGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <ellipse cx="78" cy="212" rx="62" ry="7" fill="rgba(0,0,0,.6)"/>
-    <path d="M70 70 C42 96 24 150 10 210 L24 202 L32 214 L44 203 L54 214 L64 204 L74 130Z" style="fill:var(--lin)"/>
-    <path d="M74 66 C50 92 34 146 22 204 L34 196 L40 208 L50 198 L58 208 L70 120Z" fill="url(#wCape)"/>
-    <path d="M66 194 L62 212 H80 L78 194Z M88 194 L90 212 H108 L102 194Z" fill="#07090f"/>
-    <path d="M66 72 C58 110 52 160 48 204 C70 210 94 210 112 204 C106 160 100 110 94 72Z" fill="url(#wCloak)" stroke="rgba(0,0,0,.6)" stroke-width="2"/>
-    <path d="M80 80 C79 130 78 170 79 206 M50 200 C70 206 92 206 110 200" style="stroke:var(--trim)" stroke-width="2.2" fill="none"/>
-    <path d="M73 150 l4-6 l4 6 M73 168 h8 M75 184 l2-6 l2 6" style="stroke:var(--cr2)" stroke-width="1.6" fill="none" filter="url(#wGlow)" opacity=".85"/>
-    <path d="M58 128 C72 134 90 134 100 128 L101 137 C90 143 70 143 57 137Z" fill="#120c08"/>
-    <circle cx="80" cy="137" r="4" style="fill:var(--cr2)" filter="url(#wGlow)"/>
-    <path d="M84 74 C96 66 112 72 114 88 C104 85 94 88 88 93Z" fill="#2a3040" style="stroke:var(--trim)" stroke-width="1.5"/>
-    <path d="M94 84 C108 92 118 100 130 106 L124 118 C110 112 98 104 88 96Z" fill="url(#wCloak)"/>
+    <ellipse cx="88" cy="213" rx="60" ry="6" fill="rgba(0,0,0,.55)"/>
+    <path d="M78 64 C64 60 46 66 30 58 C40 70 28 78 14 80 C30 84 48 78 60 74 C50 84 38 90 30 104 C46 96 62 88 80 74Z" fill="url(#wScarf)" stroke="#0a0d18" stroke-width="1.2"/>
+    <path d="M60 74 C50 84 38 90 30 104 M30 58 C40 70 28 78 14 80" style="stroke:var(--trim)" stroke-width="1.4" fill="none" opacity=".8"/>
+    <path d="M68 108 C56 140 40 170 20 194 L38 190 L44 202 L58 188 L66 196 L76 150Z" fill="url(#wCape)" stroke="#05070c" stroke-width="1.5"/>
+    <path d="M68 112 C56 142 40 170 22 192" style="stroke:var(--trim)" stroke-width="2" fill="none"/>
+    <path d="M84 148 L74 184 L72 202 L84 203 L88 186 L96 154Z" fill="#14161e" stroke="#05060a" stroke-width="1.2"/>
+    <path d="M70 198 L86 198 L88 214 L62 214 C62 208 65 202 70 198Z" fill="#2e1c10" stroke="#05060a" stroke-width="1.2"/><path d="M72 186 L86 186 L86 199 L71 199Z" fill="url(#wSil)" stroke="#2a2e38" stroke-width="1"/>
+    <path d="M100 148 L112 182 L116 202 L128 202 L124 180 L110 148Z" fill="#14161e" stroke="#05060a" stroke-width="1.2"/>
+    <path d="M114 196 L130 196 L142 213 L110 214Z" fill="#2e1c10" stroke="#05060a" stroke-width="1.2"/><path d="M113 182 L127 180 L130 196 L114 197Z" fill="url(#wSil)" stroke="#2a2e38" stroke-width="1"/>
+    <path d="M110 160 L124 158 M108 170 L124 168" stroke="#6a4424" stroke-width="3"/>
+    <path d="M70 80 C62 92 58 104 56 116" stroke="url(#wCloak)" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <g filter="url(#wGlow)"><path d="M54 118 L14 170 L20 174 L60 124Z" fill="url(#wBlade)" stroke="#e8ffff" stroke-width=".8"/><path d="M50 126 L22 162" stroke="#ffffff" stroke-width="1.2" opacity=".8"/></g>
+    <path d="M46 112 L66 126 L62 130 L42 116Z" fill="#d9b45a" stroke="#5a3a08" stroke-width="1"/><circle cx="54" cy="121" r="3" style="fill:var(--cr2)" filter="url(#wGlow)"/>
+    <path d="M58 116 L66 106" stroke="#3a2412" stroke-width="5" stroke-linecap="round"/>
+    <path d="M54 112 L62 106 L66 114 L58 120Z" fill="#1e1f26" stroke="#5a5e6a" stroke-width="1"/>
+    <path d="M66 70 C58 96 60 126 64 148 L112 148 C116 126 114 96 106 70 C94 64 78 64 66 70Z" fill="url(#wCloak)" stroke="#05070c" stroke-width="1.5"/>
+    <path d="M80 72 L87 122 L95 72 C90 70 85 70 80 72Z" fill="#ece8dc" stroke="#9a947f" stroke-width=".8"/>
+    <path d="M80 72 L87 122 M95 72 L87 122" style="stroke:var(--trim)" stroke-width="1.8" fill="none"/>
+    <path d="M70 84 L104 128 M104 84 L70 128" stroke="#6a4424" stroke-width="5.5" stroke-linecap="round"/><path d="M70 84 L104 128 M104 84 L70 128" stroke="#8a5e34" stroke-width="1.5"/>
+    <circle cx="87" cy="106" r="4" fill="#d9b45a" stroke="#5a3a08" stroke-width="1"/><path d="M68 92 C72 100 74 112 74 124 M106 92 C102 100 100 112 100 124" style="stroke:var(--trim)" stroke-width="1.2" fill="none" opacity=".7"/><circle cx="73" cy="96" r="2.6" fill="#d9b45a"/><circle cx="101" cy="96" r="2.6" fill="#d9b45a"/>
+    <path d="M62 128 H114 L113 137 H63Z" fill="#4a2e16" stroke="#1a0e06" stroke-width="1"/><rect x="82" y="127" width="10" height="11" rx="1.5" fill="none" stroke="#c9a24a" stroke-width="2"/>
+    <path d="M100 132 h12 v12 h-12Z" fill="#5a3a1e" stroke="#1a0e06" stroke-width="1"/>
+    <path d="M64 136 L56 178 L76 172 L82 140Z" fill="url(#wCape)" stroke="#05070c" stroke-width="1.2"/><path d="M58 176 L76 170" style="stroke:var(--trim)" stroke-width="2"/>
+    <path d="M110 136 L122 176 L100 174 L94 140Z" fill="url(#wCloak)" stroke="#05070c" stroke-width="1.2"/><path d="M102 172 L121 175" style="stroke:var(--trim)" stroke-width="2"/>
+    <path d="M110 140 C114 150 118 162 121 174" style="stroke:var(--trim)" stroke-width="1.4" fill="none" opacity=".7"/>
+    <path d="M58 76 C62 64 72 60 80 64 L74 84 C68 84 62 82 58 76Z" fill="url(#wSil)" stroke="#2a2e38" stroke-width="1.2"/>
+    <path d="M72 60 L68 76 L84 70 L92 74 L104 68 L102 56Z" fill="url(#wCloak)" stroke="#05070c" stroke-width="1.2"/><path d="M68 76 L84 70 L92 74 L104 68" style="stroke:var(--trim)" stroke-width="1.6" fill="none"/>
+    <path d="M76 60 C84 67 96 67 104 60 L104 68 C96 75 84 75 76 68Z" fill="url(#wScarf)" stroke="#0a0d18" stroke-width="1"/>
+    <path d="M82 50 L84 62 L94 62 L94 52Z" fill="#e8b898"/>
+    <path d="M74 38 C74 24 84 16 97 18 C108 20 112 30 110 42 C109 51 104 58 97 62 C88 61 78 54 75 44Z" fill="url(#wSkin)" stroke="#6a4a3a" stroke-width="1"/>
+    <path d="M76 40 C72 38 70 44 74 48 C76 50 78 48 78 46Z" fill="#e8b898" stroke="#6a4a3a" stroke-width=".8"/>
+    <ellipse cx="100" cy="39" rx="5.2" ry="6.4" fill="#fff"/><ellipse cx="101" cy="40" rx="3.8" ry="5.2" fill="url(#wIris)"/><circle cx="101.5" cy="40.5" r="1.8" fill="#061428"/><circle cx="99.8" cy="37.5" r="1.4" fill="#fff"/>
+    <ellipse cx="88" cy="39" rx="3.6" ry="5.8" fill="#fff"/><ellipse cx="88.8" cy="40" rx="2.6" ry="4.6" fill="url(#wIris)"/><circle cx="89.2" cy="40.5" r="1.4" fill="#061428"/><circle cx="88" cy="37.6" r="1" fill="#fff"/>
+    <path d="M94 32 L106 29 M83 31 L90 33" stroke="#11141f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M95 33 L106 31 L106 33 L95 35Z M84 33 L91 34 L91 35.5 L84 34.5Z" fill="#11141f"/>
+    <path d="M99 51 Q103 54 106 49 Q103 51 99 51Z" fill="#8a2a2a"/>
+    <path d="M70 42 C62 30 66 12 82 8 C90 0 108 2 116 12 L124 10 L118 20 L128 22 L116 28 C114 26 112 24 110 24 L112 32 L104 25 L102 34 L96 25 L92 33 L88 24 L84 34 L80 25 L78 38 L74 30Z" fill="url(#wHair)" stroke="#05060a" stroke-width="1"/>
+    <path d="M70 42 L56 38 L66 32 L56 22 L70 24 L64 12 L78 18Z" fill="url(#wHair)" stroke="#05060a" stroke-width="1"/>
+    <path d="M80 24 C88 14 104 14 112 22 L111 31 L107 25 L105 35 L100 25 L97 37 L93 25 L89 34 L86 25 L82 31Z" fill="url(#wHair)" stroke="#05060a" stroke-width="1"/>
+    <path d="M84 12 C92 8 104 8 112 14 M78 20 C84 14 92 13 98 15" stroke="#4a5a8a" stroke-width="1.6" fill="none" opacity=".8"/>
+    <path d="M98 68 C110 62 122 68 122 82 C114 80 106 82 98 86Z" fill="url(#wSil)" stroke="#2a2e38" stroke-width="1.2"/><path d="M102 70 C110 68 118 72 120 78" stroke="#fff" stroke-width="1" opacity=".6" fill="none"/>
+    <path d="M102 78 C114 84 122 94 128 108 L119 114 C113 101 105 92 97 88Z" fill="url(#wCloak)" stroke="#05070c" stroke-width="1.2"/>
+    <path d="M116 98 L129 104 L125 116 L112 110Z" fill="#23252e" stroke="url(#wSil)" stroke-width="1.5"/>
     <g id="staff"></g>
-    <circle cx="127" cy="113" r="7" fill="#15110d" style="stroke:var(--trim)" stroke-width="1.5"/>
-    <path d="M56 42 C50 30 38 22 24 24 C38 30 44 42 48 56Z" fill="url(#wCloak)"/>
-    <path d="M50 80 C44 52 56 20 84 16 C102 14 114 32 110 54 C108 66 106 74 100 82 C84 88 64 88 50 80Z" fill="url(#wCloak)" stroke="rgba(0,0,0,.6)" stroke-width="2"/>
-    <path d="M84 18 C102 18 112 34 108 54" stroke="rgba(190,210,255,.45)" stroke-width="2" fill="none"/>
-    <path d="M68 50 C68 38 94 34 100 46 C104 60 98 74 86 78 C74 76 68 64 68 50Z" fill="#010205"/>
-    <path d="M77 56 L87 53 L86 57 L78 58Z M91 53 L100 52 L99 56 L92 56Z" style="fill:var(--eye)" filter="url(#wGlow)"/>
-    <path d="M70 64 C78 72 94 72 102 62 C100 74 94 82 84 84 C76 82 70 76 70 64Z" fill="#141a28"/>
-    <path d="M50 80 C64 88 84 88 100 82" style="stroke:var(--trim)" stroke-width="2" fill="none"/>
+    <circle cx="127" cy="113" r="6.5" fill="#1e1f26" stroke="#5a5e6a" stroke-width="1.2"/><path d="M123 110 l8 1" stroke="#e8b898" stroke-width="2"/>
   </svg>
   <svg id="pal" class="ch hide" viewBox="0 0 240 240" role="img" aria-label="なかま"></svg>
   <svg id="mon" class="ch" viewBox="0 0 240 240" role="img" aria-label="モンスター"></svg>
