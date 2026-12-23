@@ -720,7 +720,7 @@ function noise(d,freq,type='lowpass',vol=.25){const a=A();if(!a)return;const b=a
 const G={screen:'home',ctab:'dex'};
 let R=null,q=null,input='',qStart=0,busy=true;
 function makeQ(o){
-  if(o==='kan'){const L=lvOf('kan'),pool=KJ[L],todo=pool.filter(e=>(P.kan[e.w]||0)<2);
+  if(o==='kan'){const L=mixL('kan'),pool=KJ[L],todo=pool.filter(e=>(P.kan[e.w]||0)<2);
     let e=todo.length&&Math.random()<.6?pick(todo):pick(pool);if(q&&q.w===e.w)e=pick(pool);
     const bad=new Set([e.r,...e.alt]),ch=[];
     const nm=nearMiss(e.r).filter(x=>!bad.has(x));if(nm.length&&L>1){const x=pick(nm);ch.push(x);bad.add(x);}
@@ -729,7 +729,7 @@ function makeQ(o){
     let guard=0;while(ch.length<3&&guard++<200){const x=pick(near.length>=6?near:all);if(!bad.has(x)){ch.push(x);bad.add(x);}}
     ch.push(e.r);ch.sort(()=>Math.random()-.5);
     return {op:'kan',w:e.w,ans:e.r,alt:e.alt,ch,L};}
-  const L=lvOf(o);let a,b,ans;
+  const L=mixL(o);let a,b,ans;
   if(o==='add'){
     if(L===1){a=rnd(1,8);b=rnd(1,10-a);}
     else if(L===2){a=rnd(2,9);b=rnd(Math.max(1,10-a),9);}
@@ -754,6 +754,8 @@ function makeQ(o){
 }
 function power(sec,T){T=T||7;return sec<=T?FULL:Math.max(MIN,Math.round(FULL-(sec-T)*1.8));}
 function capOf(o){const s=R?ST[R.sid]:ST[0];return (s.cap||[6,6,4])[OPS.indexOf(o)];}
+/* 上のレベルでも 3わり くらい は 下の レベル の 問題 を まぜる（近い レベル ほど 出やすい） */
+function mixL(o){const L=lvOf(o);if(L<=1||Math.random()>=.35)return L;const w=[];for(let i=1;i<L;i++)for(let k=0;k<i;k++)w.push(i);return pick(w);}
 function lvOf(o){return Math.max(1,Math.min(capOf(o),Math.floor(P.skill[o])));}
 const OPN={add:'たしざん',sub:'ひきざん',mul:'かけざん',kan:'かんじ'};
 function grow(o,sec,T,ok){const before=lvOf(o);T=T||7;
