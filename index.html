@@ -1250,9 +1250,14 @@ $('cbody').addEventListener('click',e=>{
   if(r.lock){if(!r.c(P))return;}else if(!P.robes.includes(r.id)){if(P.gems<r.p)return;P.gems-=r.p;P.robes.push(r.id);tone(1047,.15,'triangle');tone(1568,.2,'triangle',null,.1,.1);}
   P.robe=r.id;applyRobe();save();col();});
 
+/* イラスト画像 の きりかえ
+   USE_IMG=false … えがいた え（いま）
+   USE_IMG=true  … hero/ と enemy/ の イラスト画像
+   URL の うしろ に ?img=1 を つける と、いつでも イラスト版 を ためせる */
+const USE_IMG=false||/[?&]img=1/.test(location.search);
 {let n=0,t=0;const re=()=>{clearTimeout(t);t=setTimeout(()=>{if(R)showEnemy(false);else showEnemy(false);palShow();if(G.screen==='col')col();},50);};
-  let left=MON.length*2;const done=()=>{if(--left<=0&&!G.mReady){G.mReady=true;re();}};setTimeout(()=>{if(!G.mReady){G.mReady=true;re();}},4000);
-  for(const m of MON)for(const k of [m.id,m.id+'_gold']){const im=new Image();im.onload=()=>{MIMG[k]=true;re();done();};im.onerror=done;im.src='enemy/'+k+'.png';}}
+  if(!USE_IMG){G.mReady=true;}else{let left=MON.length*2;const done=()=>{if(--left<=0&&!G.mReady){G.mReady=true;re();}};setTimeout(()=>{if(!G.mReady){G.mReady=true;re();}},4000);
+  for(const m of MON)for(const k of [m.id,m.id+'_gold']){const im=new Image();im.onload=()=>{MIMG[k]=true;re();done();};im.onerror=done;im.src='enemy/'+k+'.png';}}}
 /* 主人公の画像レイヤー（すべて おなじ サイズ・おなじ いち で かさねる）
    hero/body.png ……… からだ（かお・かみ・ふく の した）
    hero/robe_ID.png …… ローブ（からだ の うえ に かさねる）  hero/robe_ID_back.png …… ローブ の うしろ がわ（マント など、からだ の した）
@@ -1277,8 +1282,8 @@ function renderHero(){const g=$('heroImg'),d=$('heroDraw'),st=$('staff');if(!g)r
   g.innerHTML=h;G.heroImg=true;G.staffImg=!!sImg;}
 {let t=0;const re=()=>{clearTimeout(t);t=setTimeout(renderHero,50);};
   const files=['hero.png','hero/body.png','hero/hand.png'].concat(ROBES.flatMap(r=>['hero/robe_'+r.id+'.png','hero/robe_'+r.id+'_back.png']),STAFFS.map(x=>'hero/staff_'+x.id+'.png'));
-  let left=files.length;const done=()=>{if(--left<=0&&!G.hReady){G.hReady=true;re();}};setTimeout(()=>{if(!G.hReady){G.hReady=true;re();}},4000);
-  for(const f of files){const i=new Image();i.onload=()=>{HIMG[f]=true;re();done();};i.onerror=done;i.src=f;}}
+  if(!USE_IMG){G.hReady=true;}else{let left=files.length;const done=()=>{if(--left<=0&&!G.hReady){G.hReady=true;re();}};setTimeout(()=>{if(!G.hReady){G.hReady=true;re();}},4000);
+  for(const f of files){const i=new Image();i.onload=()=>{HIMG[f]=true;re();done();};i.onerror=done;i.src=f;}}}
 applyRobe();fit();home();requestAnimationFrame(loop);cloud();
 }
 </script>
